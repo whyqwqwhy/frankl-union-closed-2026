@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this software or its certificates, please cite this repository."
+title: "Operation Frankl 2026"
+type: software
+authors:
+  - family-names: Wang
+    given-names: Hanyu
+    affiliation: The Hong Kong Polytechnic University
+    email: hanyu-wang.wang@connect.polyu.hk
+    orcid: "https://orcid.org/0009-0004-1815-0098"
+date-released: "2026-12-01"
+repository-code: "https://github.com/whyqwqwhy/frankl-union-closed-2026"
+license: MIT
+keywords:
+  - Frankl conjecture
+  - union-closed families
+  - formal verification
+  - Lean 4
+  - exact certificates

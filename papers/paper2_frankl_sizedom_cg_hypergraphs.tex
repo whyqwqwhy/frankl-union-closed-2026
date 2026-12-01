@@ -1,0 +1,576 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,booktabs,array,xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdfauthor={Hanyu Wang},pdftitle={Complete Stochastic Size-Dominance, Convex Geometries, Linear Hypergraphs, and Sharp Thresholds for the Union-Closed Sets Conjecture}}
+\newtheorem{theorem}{Theorem}[section]
+\newenvironment{proof}{\par\noindent\textit{Proof.}\ }{\unskip\nobreak\hfill$\square$\par\medskip}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\C}{\mathcal C}
+\providecommand{\U}{\mathcal U}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\MF}{\mathrm{MF}}
+\newcommand{\JF}{\mathrm{JF}}
+\newcommand{\Car}{\operatorname{Car}}
+\newcommand{\st}{\succeq_{\mathrm{st}}}
+\title{Complete Stochastic Size-Dominance, Convex Geometries, Linear Hypergraphs, and Sharp Thresholds for the Union-Closed Sets Conjecture}
+\author{Hanyu Wang\\The Hong Kong Polytechnic University\\
+\texttt{hanyu-wang.wang@connect.polyu.hk}\\
+\href{https://orcid.org/0009-0004-1815-0098}{ORCID 0009-0004-1815-0098}}
+\date{December 1, 2026}
+\setlength{\emergencystretch}{2em}
+\begin{document}
+\maketitle
+\begin{abstract}
+A graph with no isolated vertices forces stochastic dominance of size over complementary size in every union-closed family containing its edges. The proof reflects one star of an edge cover at a time. In convex geometries, recovery of a closed set after adjoining a point gives a small principal ideal, including for planar point configurations with collinearities. For a linear hypergraph of maximum degree two we locate a half-frequency witness in every smallest edge by averaging over its vertices. For three or four disjoint minimal members we determine the exact maximum block size that forces a strict majority somewhere in their union. The negative direction uses co-singleton tags to equalize all frequencies in the blocks.
+\end{abstract}
+\section{Introduction and overview}
+Frankl's conjecture asks whether a finite union-closed family containing a nonempty member has a point in at least half its members. We always sample distinct members uniformly. A generating hypergraph has ground set the union of its edges, and its family of unions includes the empty union. In the minimal-member problem the family excludes the empty set. These conventions affect strict inequalities.
+
+For a family on $n$ points, write $X$ for the size of a random member. Complete size-dominance means $X\st n-X$, equivalently $\E f(X)\ge\E f(n-X)$ for every nondecreasing $f$. Threshold indicators imply the general inequality by summing first differences. Taking $f(t)=t$ gives a half-frequency point by averaging. Transitivity makes every point have the same frequency. A small principal ideal or filter in a lattice, in contrast, certifies an individual irreducible element.
+
+\begin{center}\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.22\linewidth}>{\raggedright\arraybackslash}p{.43\linewidth}>{\raggedright\arraybackslash}p{.27\linewidth}@{}}
+\toprule
+Structure & Conclusion & Boundary of the argument\\\midrule
+Graph and group action & Complete size-dominance for graph-containing families and single Abelian orbits & A covering permutation can fail on 55 points.\\
+Convex geometry & A copoint with a small ideal in the plane and in the higher-dimensional classes below & Two-copoint recovery fails in a twelve-element abstract geometry.\\
+Hypergraph and design & Minimum-edge average for degree two, mean bounds for incidence forests and specified designs & Degree four permits a negative size surplus. Fourteen quintuple-design orders remain.\\
+Disjoint minimal members & Strict majority in three blocks of size at most six or four of size at most three & All block frequencies can fall below half at the next size.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\section{Stochastic size-dominance and group actions}
+\begin{theorem}\label{graph}
+Let $G$ be a finite simple graph with minimum degree at least one. If $\varnothing\ne\mathcal H\subseteq2^{V(G)}$ is union-closed and contains every edge, then $X\st n-X$. This includes every transitive family containing a two-element set.
+\end{theorem}
+\begin{proof}
+First consider a star with centre $c$ and $r$ leaves. Let $\mathcal K$ be a union-closed family on the star stable under adjoining each edge. Write $L,U$ for its leaf traces with centre absent and present, respectively, and $M,D$ for their complements in the leaf cube. Then $L$ is union-closed, $D$ is a downset, and $D\setminus\{\varnothing\}\subseteq M$: a nonempty member of $L$ can acquire the centre using any one of its leaves. Every nonempty $B\in M$ has a witness $y(B)\in B$ belonging to no member of $L$ inside $B$, since otherwise a union gives $B$.
+
+We show $|\mathcal K_j|\le|\mathcal K_{r+1-j}|$ for $j<(r+1)/2$, with subscripts denoting sizes. For $j=0$ the full star can be adjoined. Otherwise put $b=r+1-j$. Choose uniformly a $b$-set $B$, a $j$-subset $J$ of $B$, and $z\in B\setminus J$. Both events
+\[
+ E_0=\{B\in M,\ y(B)\in J\},\qquad Q=\{B-z\in D\}
+\]
+force $J\in M$. Here and below subtraction of a point means deletion. Conditional on $B\in M$ fixed and $y(B)\in J$, $z$ is uniform outside the witness in $B$. Obtain this marginal also by choosing a uniform $(j-1)$-subset $T$ of $B$, then choosing $z$ uniformly outside $T\cup\{y(B)\}$ in $B$. The candidate set is nonempty and all nonwitness points are symmetric. In this coupling $Q$ implies $T\in D$. Hence
+\[
+ \frac{|M_j|}{\binom rj}\ge
+ \frac jb\frac{|M_b|}{\binom rb}+\frac{|D_{b-1}|}{\binom r{b-1}}
+ -\frac jb\frac{|D_{j-1}|}{\binom r{j-1}} .
+\]
+Indeed the last term bounds $\Pr(E_0\cap Q)$ by dropping the restriction $B\in M$ after conditioning. The binomial identities give $|M_j|+|D_{j-1}|\ge |M_b|+|D_{b-1}|$. Subtracting from the two equal cube layers proves the star assertion.
+
+In a minimal edge cover every edge has a degree-one endpoint in the cover, so its components are stars. Fix all coordinates outside one star. Each nonempty fiber meets the two closure conditions above. Thus for any outside-dependent offset $a$, pairing opposite layers can only decrease the conditional expectation of $f(a+X_i)$ when the size $X_i$ on this star is replaced by $n_i-X_i$. Reflect the stars successively, using the sum of the other contributions as the offset. This proves the assertion without independence. The orbit of a two-set under a transitive group covers all points.
+\end{proof}
+\begin{theorem}[The three-point tail]
+For every transitive union-closed family on its nonempty union of $n$ points,
+$|\F_{\ge n-3}|\ge|\F_{\le3}|$.
+\end{theorem}
+\begin{proof}
+A singleton orbit generates the cube, and a two-set invokes Theorem~\ref{graph}. Otherwise the lower side consists only of triples and possibly the empty set. The full set pays for the empty set. For $n\le6$ the triples themselves belong to the upper side (for $n\le3$ the tails are identical). With no triples there is nothing further to prove. Let $H$ consist of all triples, of common vertex degree $d>0$. It suffices to count $nd/3$ nonempty deletions $B$ of at most three points whose complements are unions of triples. A deletion fails exactly when it covers every edge of the link graph of some $v\notin B$. All links are isomorphic graphs on $n-1$ points with $d$ edges. Write $\tau$ for their vertex-cover number.
+
+If $\tau=1$, every triple through $v$ contains a fixed partner. Equal degrees make their incidence columns identical. Equal-column classes have a common size greater than one dividing three, hence are disjoint triples. Complementing these triples gives the count.
+
+If $\tau=2$, fix two cover points. Let $a,b,c$ count the other points adjacent only to the first, only to the second, or to both, and $e\in\{0,1\}$ indicate adjacency between the two. Put $s=n-3$ and $d=a+b+2c+e$. The number of $i$-covers is
+\[
+ h_i=\binom{s}{i-2}+\binom{s-a-c}{i-1-a-c}
+ +\binom{s-b-c}{i-1-b-c}+(1-e)\binom{s-a-b-c}{i-a-b-c}.
+\]
+This partitions covers by their intersection with the fixed pair. Binomials outside their natural range are zero. Thus at least $n+\sum_{i=2}^3\max(0,\binom{n}{i}-nh_i)$ deletions work. For $n\ge41$ there are at most four minimal two-covers and eight minimal three-covers: branch on the endpoints of an uncovered edge until reaching a cover, to depth three. Hence $h_3\le4(n-3)+8$. Already $\binom n3-nh_3\ge n(2n-5)/3\ge nd/3$ by expansion. For the short range the following integer check evaluates the displayed bound.
+{\small\begin{verbatim}
+from math import comb
+def C(x,i): return comb(x,i) if 0 <= i <= x else 0
+for n in range(7,41):
+    s = n-3
+    for a in range(s+1):
+      for b in range(s-a+1):
+       for c in range(s-a-b+1):
+        for e in (0,1):
+         if min(a+c,b+c)==0 or (not e and a+b+c<=1): continue
+         def h(i):
+             return (C(s,i-2)+C(s-a-c,i-1-a-c)+C(s-b-c,i-1-b-c)
+                     +(1-e)*C(s-a-b-c,i-a-b-c))
+         good = n+sum(max(0,C(n,i)-n*h(i)) for i in (2,3))
+         assert 3*good >= n*(a+b+2*c+e)
+\end{verbatim}}
+If $\tau=3$, all one- and two-point deletions work and at most eight three-covers occur per link by the same branching argument. Here $d\le3(n-1)-6$. For $n\ge9$ expansion gives $n+\binom{n}{2}+\binom{n}{3}-8n\ge nd/3$. At $n=7$ the first two layers suffice. At $n=8$ they suffice unless $d\ge14$. The missing graph of the link then has at most seven edges, hence at most one four-clique (two distinct four-cliques need at least nine edges). Each three-cover complements such a clique. At least $\binom83-8$ further deletions work. Finally if $\tau\ge4$, every triple deletion works and $\binom n3\ge |H|$.
+\end{proof}
+Transitivity is essential. Take all triples on $0,\ldots,7$, and add $\{0,8,9\}$ and $\{1,10,11\}$. In a valid deletion the two leaves of each pendant must be deleted together or both retained with their hub. With neither leaf pair deleted only the six other core points may be deleted, giving $\sum_{i=1}^3\binom{6}{i}=41$ choices. With one pair deleted, the other hub must stay, and zero or one of seven core points may be deleted, giving $2(1+7)=16$. The surviving core is always covered. Thus $L=57<58=|H|$.
+\begin{theorem}[Translate orbits]
+For nonempty $R$ in a finite group $K$ write $\F_R$ for unions of left translates. In Abelian groups $X\st |K|-X$. The same holds in $D_{2m}$ for $R=A\cup Bs$ if either cyclic part has size at most two. For arbitrary groups the mean is at least $n/2$ if $\delta=n-2|R|\le4$, or if $n\ge2^{32}$ and $0<\delta\le L/(8\log_2L)$, $L=\log_2 n$. On $\mathbb Z_n$ the two patterns $[0,k]$ and $[0,k-1]\cup\{k+1\}$ together give strict majority everywhere for $k\ge2$, $n\ge k+2$.
+\end{theorem}
+\begin{proof}
+Let $I(S)=\{g:gR\subseteq S\}$. The bijection $D(S)=K\setminus I(S)=\bigcup_{x\notin S}xR^{-1}$ goes to $\F_{R^{-1}}$; applying the inverse-pattern construction recovers $S$ since $I(S)R=S$. Also $|I(S)|\le |S|$ by right multiplication by a fixed member of $R$. Any size-preserving identification of the two families gives dominance. In the Abelian case use negation \cite{ael}. In the dihedral case $R^{-1}=(-A)\cup Bs$. If $B=c-B$, use $r\mapsto r^{-1},s\mapsto r^cs$, with exponents in $\mathbb Z_m$. If $A=c-A$, use $r\mapsto r,s\mapsto r^cs$ followed by left translation by $r^{-c}$. Any set of at most two exponents has the required symmetry.
+
+For the constant gap collapse identical generator-incidence columns. Transitivity gives common multiplicity $t$, reduced order $N=n/t$, generator size $r=|R|/t$ and $b\le n$ distinct rows. Distinct equal-weight columns are incomparable, so every co-singleton is generated by all rows avoiding its omitted point. Score by $2|S|-N$; the two endpoints cancel. Put $h=N-2r$. If $h\le0$ there is no deficit. Sizes $r=1,2$ follow from the cube or Theorem~\ref{graph}. For $r\ge3$ and $h=1,2$, only generators have a deficit, totaling at most $bh\le4N$, paid by the co-singletons' $N(N-2)$. For $h=3,4$ we have $t=1$. Each point is in $br/N\le r$ rows. A fixed row meets at most $r$ others in $r-1$ points, by counting incidences of its points with other rows. Every union of size $r+1$ contains two such rows determining it. The deficit is at most $b(h+(h-2)r/2)\le N(N-2)$.
+
+For the growing gap each negative nonempty union is $P\cup E$ for a generator $P$ and at most $\delta$ extra points. Fix $P$ and choose a minimal subcollection of these extras covering their union $W_P$. Its $s$ members have distinct private points, and $|W_P|\le s\delta$. Their $2^s$ subunions adjoined to $P$ are distinct. If $s\ge(\delta+3)L$, at least $2^{s-1}$ have score at least $s-\delta\ge1$. Dropping the full set leaves more than $\delta n^{\delta+1}$ surplus, enough for all deficits since at most $n^\delta$ extras per generator can be encoded by a padded ordered list. Otherwise $1+|W_P|\le1+\delta(\delta+3)L\le L^4$ for every row. The number of choices per row is at most $L^{4\delta}\le\sqrt n$. The equal-column multiplicity $t$ divides $\delta$. Complements of the $n/t$ classes contribute $(n/t)(n-2t)\ge n^2/(2\delta)\ge\delta n^{3/2}$, since $\sqrt n\ge2L^2$ and $n\ge4L$ for $L\ge32$.
+
+For the two cyclic patterns every one in a generated binary word must lie in a contained translate. In a mixed word call a run of ones long if its length is at least $k$. The second one of a run of length $2,\ldots,k-1$ cannot be covered. An isolated one must terminate the second pattern across one zero from a long run. A run of exactly $k$ requires a one two positions after its end to cover its second one. These conditions are sufficient by covering longer runs with intervals. Thus from each long-run start to the next the possible blocks are
+\[
+ 1^k0,\qquad 1^{k+1+a}0^{1+b},\qquad
+ 1^{k+a}010^{1+b}\quad(a,b\ge0).
+\]
+Exchange $a,b$ in each block. Lengths and starts are fixed, giving an involution even on periodic words. Combined scores (ones minus zeros) of a block and its image are respectively $2(k-1),2k,2(k-1)$. Constant words cancel and mixed words exist.
+\end{proof}
+\subsection{Obstructions to covering permutations}
+A permutation pairing each union with a member covering its complement induces a disjoint pairing on the complementary intersection-closed family. A pairwise intersecting subfamily of more than half precludes this.
+
+On pairs of $\mathbb F_{11}$ let $C_i$ be the ten pairs incident with $i$, and $O_i$ the five with midpoint $i$. Intersect the sets $P_i-e$ where $P_i=C_i\cup O_i$ and $e\in O_i$, including the empty intersection. Square-slope affine maps act regularly on pairs: they cannot swap endpoints since $-1$ is a nonsquare. Midpoints are equivariant, so the generators form a single orbit. One centre gives the $31$ sets $C_i\cup H$, $H\subsetneq O_i$. For centres $0,1$ the common support consists of $\{0,1\},\{0,2\},\{1,10\}$; their third centres are respectively $6,2,10$. Hence three centres retain at most one pair. Two centres retain their joining pair and can independently retain either other pair. Their three intersections of size at least two determine the centres. Including all singletons and both endpoints gives $1+11\cdot31+3\binom{11}{2}+55+1=563$. The full set and all $341$ one-centre members pairwise intersect, giving Hall deficit $121$.
+
+In $\mathbb Z_{59}$ take the nonzero squares $P$ and $C=\{1,9,12,25,41,45,46,51,53\}$. Write $P_i,C_i$ for translates. Include the universe, all intervals $[C_i,P_i]$, and all subsets of $P_i\cap P_j$ for distinct $i,j$. This is intersection-closed. For $1\le d\le29$ direct modular counting $\sum_{x\in T}1_{x+d\in T}$ gives $14$ for $T=P$, and for $T=C$ gives two at $d=5,7,8,15,16,20,26$ and one elsewhere. Negating $d$ preserves counts. The intervals are disjoint since $|C_i\cup C_j|\ge16>14$. Sets containing some core intersect pairwise and number at least $1+59\cdot2^{20}>\binom{59}{2}2^{14}$, an upper bound for the remainder. In both examples all proper intersection members are smaller than half, so the complementary families still satisfy every size tail.
+
+\section{Convex geometries and antimatroids}
+In a finite lattice write $\MF$ for existence of a meet-irreducible $m$ with $|\downarrow m|\le |L|/2$, and $\JF$ for existence of a join-irreducible $j$ with $|\uparrow j|\le |L|/2$. Irreducibility here means having a unique upper or lower cover, respectively. A convex geometry is an intersection-closed system containing the empty set and the universe whose closure satisfies anti-exchange: for closed $C$ and distinct $x,y\notin C$, $x\in\cl(C+y)$ excludes $y\in\cl(C+x)$. Complementation gives an antimatroid, a union-closed accessible family (every nonempty feasible set admits a one-point deletion). A copoint is a meet-irreducible closed set; its complement is a path, a join-irreducible feasible set. The duality gives exactly $\MF(\C)=\JF(\A)$. Reinhold's lower-semimodular result gives $\JF(\C)$ \cite{reinhold}. The results below establish the opposite direction for specified classes.
+
+\subsection{The recovery criterion and its dual counting identity}
+Fix $p$ and copoints $m_1,m_2$ avoiding it, allowing equality. Put $I=m_1\cap m_2$. The map $C\mapsto\cl(C+p)$ on $\downarrow I$ is injective precisely when
+\begin{equation*}
+ \cl(C+p)\cap I=C\quad(C\subseteq I,\ C\text{ closed}). \tag{5}
+\end{equation*}
+Indeed, intersection recovers the input. Conversely an extra $x$ in the intersection gives the distinct input $\cl(C+x)\subseteq I$ with identical image. The Carath\'eodory number is the least $k$ such that each closure membership has a witness subset of size at most $k$. Thus failure of (5) is equivalent, for $\Car\le k$, to
+\begin{equation*}
+ \exists\, x\in I,\ T\subseteq I,\quad |T|<k,\qquad
+ x\in\cl(T+p)\setminus\cl(T). \tag{6}
+\end{equation*}
+A witness from $C+p$ must use $p$; conversely use $C=\cl(T)$. Under (5), the intersection of the two ideals injects into closed sets containing $p$, outside their union. Inclusion-exclusion yields
+$|\downarrow m_1|+|\downarrow m_2|\le|\C|$.
+
+For any feasible $P$, outside traces $T=S\setminus P$ correspond bijectively to $\uparrow P$ by $T\mapsto T\cup P$, with deletion as inverse. If $f(T)$ counts the fiber, the principal filter satisfies the half bound precisely when
+\[
+ \#\{T:f(T)=1\}\le\sum_{T:f(T)\ge3}(f(T)-2).
+\]
+This follows by summing $f(T)-2$. Extending a path to an inclusion-maximal path only shrinks the filter. Thus existence of a maximal path satisfying fiber compensation is equivalent to $\JF(\A)$, including when some fibers are singletons.
+
+\begin{theorem}[Euclidean configurations]
+Let $\varnothing\ne P$ be finite, with $\cl(S)=P\cap\operatorname{conv}(S)$. Then $\MF$ holds in the plane, in every dimension with $\Car\le2$, in dimension three with at most three strict interior points, and in every dimension with one to three relative-interior points.
+\end{theorem}
+\begin{proof}
+A maximal closed set avoiding $p$ is a copoint: all its strict supersets contain its closure with $p$. If adjoining $p$ can create at most two other points, take for each such $x$ a closed witness $C$ and extend it maximally avoiding $x$. This copoint also avoids $p$. Their intersection excludes every possible new point, giving (5). With one possible point repeat its copoint; with none choose any copoint maximal avoiding $p$. If $p$ lies in the relative interior of the hull $K$, it cannot create a new relative-boundary point: a supporting hyperplane there forces its coefficient in any convex representation to vanish. This proves the assertion with one to three relative-interior points.
+
+Here is the two-dimensional boundary recovery argument. For a polygon with interior points, choose $p$ extreme among those interior points and translate it to zero. Extend the others to a maximal set $R$ with hull avoiding zero. Its complement $B$ outside $p$ consists of boundary points. Strict separation and a generic perturbation give a functional $\ell$ positive on $R$ and negative on $B$ by maximality. For an independent functional $h$ put $t=h/\ell$ and $[\alpha,\beta]=\operatorname{conv}t(R)$. An open half-plane through zero selects red points of $R$ where an affine function of $t$ is positive, and points of $B$ where it is negative. Thus $t(B)\subseteq[\alpha,\beta]$ by maximality, and $\alpha<\beta$ by dimension. If $z\in B$ has intermediate slope, pair it separately with red points at the two extremes. Both pairs admit a separating half-plane. Extend each pair maximally avoiding $p$. In the first extension all red slopes are below $t(z)$, in the second all are above, by the sign change of an affine function. The intersection lies in $B$ and adding $p$ preserves its boundary trace. If only endpoint slopes occur in $B$, both occur, since otherwise $h-\alpha\ell$ or $\beta\ell-h$ supports the hull at zero. An affine function negative at both endpoints excludes every red point. Hence $B$ is itself maximal and gives (5) with a repeated copoint. All slope ties are allowed.
+
+For the boundary cases use the following face reduction. If all points are vertices the lattice is Boolean. Otherwise take an inclusion-maximal face $F$ (possibly $K$) having a nonvertex in its relative interior. A maximal set avoiding $p\in\operatorname{relint}F$ within $F$ extends maximally by adjoining all points outside $F$: only points on a face can generate a point of that face. For each $x\notin F$ its minimal face excludes $p$, since a face containing $p$ must contain $F$, and a strictly larger minimal face of $x$ would contradict maximality. A supporting hyperplane through that face excluding $p$ prevents $p$ from creating $x$. Consequently recovery on $F$ implies recovery everywhere. On a segment take the second point for $p$ and the first point as a repeated copoint; adding $p$ to either closed subset of this singleton preserves its trace. In a plane with no interior point the chosen face is a segment. In full dimension three with no interior point it has dimension at most two. This also handles lower affine dimension and collinear boundary points.
+
+Finally suppose $\Car\le2$ and $\dim F\ge2$. For $p=0$ in the relative interior of $F$, each nonzero direction $v$ of a point has $-v$ in the cone of the other directions, since zero is interior. A minimal conic representation is independent (a linear dependence permits decreasing a coefficient to zero). Together with $v$ it gives a minimal positive dependence, whose support must have size two by $\Car\le2$. Thus each ray has its opposite. One direction per line is independent: a minimal dependence on distinct lines could be made positive by choosing opposite rays, giving a minimal witness of size at least three for zero. The points therefore lie on independent axes. Any other interior point $q$ lies short of a farther point $x$ on the same ray, since the farthest point is exposed by its axis coordinate. With two opposite points $b,c$ on another axis, $q$ is strictly inside the triangle $xbc$ and on none of its edges. This violates $\Car\le2$. Now $p$ is the only interior point of $F$, and boundary recovery and face reduction finish the proof.
+\end{proof}
+
+\begin{theorem}[Shellings]
+The small-filter conclusion holds for acyclic alternative-prerequisite antimatroids and for rooted directed-graph search antimatroids. The small-ideal conclusion holds for poset double-shelling and chordal-graph vertex-shelling convex geometries. All ground sets are nonempty and consist of attainable points.
+\end{theorem}
+\begin{proof}
+In a prerequisite presentation an element may be added once one of its prerequisite sets is present. Suppose these sets all precede the element in a common linear order. Deleting the last element $x$ from any feasible construction preserves the other steps. A minimal feasible set $P$ containing $x$ is irreducible since a union of proper feasible subsets misses $x$. Deletion injects $\uparrow P$ outside itself.
+
+For search from a root $r$ in a directed graph, feasibility means reachability of all selected vertices inside the selected set plus $r$. Take a longest simple directed path from $r$ with no forward shortcut, ending at $x$. Its nonroot vertices form a minimal feasible set containing $x$, since an edge inside the path advances at most one index. If deleting $x$ from a feasible superset loses another vertex, choose an original simple path to such a vertex. Its first unreachable vertex after $x$ must immediately follow $x$ (any reachable predecessor would still work). This vertex $y$ is outside the chosen path and has no incoming edge from its prefix. Appending $y$ gives a longer shortcut-free path. Thus the deletion injection applies also to this search model.
+
+Poset double-shelling closed sets are order-convex. With no strict three-chain the lattice is Boolean. Otherwise choose its middle $p$. The complements of $\uparrow p$ and $\downarrow p$ are maximal convex sets avoiding $p$, since adding a point beyond $p$ spans it from the opposite side. Their intersection contains only points incomparable with $p$, so adjoining $p$ to any convex subset creates no point.
+
+For chordal vertex-shelling use induced-path convexity: a closed set contains every induced path between its members. In a connected noncomplete graph take an inclusion-minimal vertex cut $S$. Each component of $G-S$ has all of $S$ as its neighborhood by minimality. Nonadjacent $a,b\in S$ would have shortest connecting paths through two distinct components making a chordless cycle, so $S$ is a clique. Choose $p\in S$. A point in either of two components connects to $p$ by a shortest path within that component plus $p$. Joining two such paths gives an induced path via $p$. Thus maximal closed sets avoiding $p$ chosen through points in different components meet only inside the clique $S$. Every subset of this clique stays closed on adding $p$. Complete components give Boolean lattices; for disconnected graphs a copoint in one factor times all other top elements preserves the ideal fraction.
+\end{proof}
+\subsection{Limits of recovery and of interval doubling}
+For a twelve-point example partition six indices into two triples. On points $a_i,x_i$ take all unions of the generators
+\[
+ \{a_i\},\quad\{a_i,x_i\},\quad\{a_i,x_i,x_h\}
+ \quad(i,h\text{ in opposite triples}).
+\]
+Each generator has an ordering with feasible prefixes. Concatenation, skipping repetitions, gives accessibility of every union. The complementary geometry has $\Car=4$ and no pair satisfying (5), even allowing repetition and arbitrary attachment. Here is a direct exhaustive certificate. Masks represent subsets; $K[s]$ is the largest feasible subset, so complementing it gives closure in the dual. A support is minimal for a point if deleting any one member loses that point.
+{\small\begin{verbatim}
+from functools import reduce
+from operator import or_
+from itertools import combinations_with_replacement
+N=4095
+J0=[]
+for i in range(6):
+    a,x=1<<i,1<<(i+6)
+    J0.extend([a,a|x])
+    J0.extend(a|x|(1<<(h+6)) for h in range(6)
+              if (h<3)!=(i<3))
+A={0}
+for g in J0: A |= {s|g for s in A}
+K=[reduce(or_,(g for g in J0 if g&s==g),0) for s in range(N+1)]
+def cl(s): return N^K[N^s]
+def bits(s): return [1<<i for i in range(12) if s>>i&1]
+J=[s for s in A if sum((s^b) in A for b in bits(s))==1]
+assert len(A)==2459
+for p in bits(N):
+    for u,v in combinations_with_replacement([s for s in J if s&p],2):
+        w=u|v
+        assert any(s&w==w and (s^K[s^p])&~w for s in A)
+assert max(s.bit_count() for s in range(1,N+1)
+           if cl(s)&~reduce(or_,(cl(s^b) for b in bits(s)),0))==4
+\end{verbatim}}
+In the pair test $w$ complements the intersection of the copoints. The displayed lost coordinate outside $w$ is exactly a violation of (5).
+
+The eight-point tetrahedral example illustrates a different obstruction. In order $i=0,1,2,3$ take outer points
+\[
+ (0,0,-1),\ (u,0,1/3),\ (-u/2,v,1/3),\ (-u/2,-v,1/3)
+\]
+with $u=\sqrt{8/9}$, $v=\sqrt{2/3}$, and inner points
+$(0,0,0),(.12,0,.10),(-.06,.104,.10),(-.06,-.104,.10)$.
+Write $D_i=\{o_i,r_i\}$ for the corresponding pairs. The minimal supports for $r_i$ other than itself are precisely $o_i$ and one point from each of the three other pairs. One exact way of checking this description is to enumerate subsets $T$ of at most four other points. Form the matrix of columns $(1,t)$, $t\in T$. Skip dependent columns. Solve against $(1,r_i)$ on any nonsingular maximal minor, retain the solution if all four equations hold and all coefficients are positive. This tests the relative interior of every independent simplex, including degenerate-dimensional ones. Equivalently the resulting closed sets miss a whole pair or contain every inner point. Their count is $256-81+16=191$. Maximal closed sets avoiding an inner $r_i$ omit $r_i$ and a whole pair (possibly $D_i$); if the whole pair is $D_i$, maximality still requires adjoining $o_i$ to force $r_i$. In particular every copoint avoiding $r_i$ omits at most two inner points: the copoints are maximal avoiders of some point, and maximal avoiders of an outer point omit only that point. Any two avoiding $r_i$ leave at least one inner point in common. Yet the set $\{o_0,o_1,o_2,r_1,r_2\}$ is maximal avoiding $r_0$, and every subset still misses $D_3$ after adjoining $r_0$. This repeated copoint gives recovery. The planar Onion $5+5$ obstruction has $363$ closed sets and no single-copoint recovery \cite{release}. Appendix~\ref{onion} verifies the obstruction by generating nested pentagon candidates and testing their closures with exact oriented areas. Thus a second copoint is essential to the planar argument.
+
+For a finite lattice double the interval $I=[a,b]$ by replacing it with $I\times\{-,+\}$ in product order, comparing across its boundary by projection. Every old meet-irreducible lifts (to its upper copy inside $I$); the only new one is $b^-$. Indeed a lower copy below $b$ has both a horizontal and a vertical upper cover. The new ideal has size $|\downarrow b|$; an old lifted ideal of size $d_m$ gains $|\downarrow m\cap I|$ elements. Put $n=|L|$, $k=|I|$ and $d=\min d_m$, assuming $2d\le n$. Doubling preserves $\MF$ if $a=0$, if $a$ is meet-irreducible, if some old half witness misses $a$ or lies above $b$, or if
+\[
+ k\le n-2d+2\qquad\text{or}\qquad 3d\le n+2.
+\]
+For $a=0$ the new ideal has size $k$. A witness missing $a$ gains nothing, and one above $b$ bounds the new ideal. Otherwise every old witness contains $a$ and misses $b$. If $a$ is irreducible it too is a witness and gains just one, sufficient for $k\ge2$; for $k=1$ use $b^-$. For a minimum witness put $s=|\downarrow m\cap I|$. Failure requires $2d+2s\ge n+k+1$ with $s\le k-1,d-1$. Hence $k\ge n-2d+3$ and $n+1\le2d+2s-k\le3d-2$, proving the stated integer cutoffs.
+
+For precision, the stronger atomwise property (SMZ) requires a half witness avoiding each specified atom, where avoiding $u$ means $u\nleq m$. The following duplication data refute both branches of atomwise survival (2-Opt). Label the Boolean lattice of rank four by bit masks. On each doubling keep lower labels and assign consecutive new labels to upper copies in increasing old order. Double $[8,10],[2,11],[8,22]$ in order, yielding $29$ elements. Write $P=[2,6]$, $Q=[8,12]$, $K_0=[2,21]$. For $u=4$ the four irreducibles avoiding $u$ have the following data, obtained by the ideal update above.
+\[
+\begin{array}{c|rrrr}
+m&|\downarrow m|&|\downarrow m\cap P|&|\downarrow m\cap Q|
+ &|\downarrow m\cap K_0|\\ \hline
+11&14&1&4&7\\21&21&2&4&14\\22&9&2&2&6\\27&9&2&2&6
+\end{array}
+\]
+Double $P$ successively $p$ times, then $Q$ successively $q$ times, following the upper interval each time. Their sizes are $3,5$ and they are disjoint. Every new irreducible lies above $u$. Each row gains $p$ times column two plus $q$ times column three of the numerical data. From $(19,6)$ to $(19,7)$ the sizes go from $(57,83,59,59)$ out of $116$ to $(61,87,61,61)$ out of $121$. Here $u\le b$. From $(6,3)$ instead double $[2,21]$ on the original labels. This interval has $14+2\cdot6=26$ elements because $K_0$ meets $P$ in two points and misses $Q$. Here $u\nleq b$. The four lifted sizes become $(45,71,45,45)$ out of $88$, and the new ideal has size $45$. Previously the sizes were $(32,45,27,27)$ out of $62$. In both precursors the other atoms $1,8$ have witness $6$, and atom $2$ has witness $12$, of ideal sizes $5,7$ respectively. The refutations concern preservation at a specified atom; witness $12$ survives in both final lattices.
+\section{Linear hypergraphs and combinatorial designs}
+A hypergraph is linear if distinct edges meet in at most one point. Ignore empty generators throughout. For maximum vertex degree two its dual graph has a node per hyperedge and a graph edge per shared point. Node $v$ has $a_v$ private points and represents an edge of size $s_v=a_v+\deg v$. Call it constrained if $a_v=0$. For a union $A$, let $Y$ be the nodes whose hyperedges are not contained in $A$. The inverse map takes the union of the hyperedges outside $Y$. It works exactly when every constrained node in $Y$ has a neighbor in $Y$, since a missing point must be private or shared with an omitted edge. We call such $Y$ legal. Uniform counting is preserved.
+
+\begin{theorem}[Minimum-edge average]\label{minimum}
+For every minimum-size edge $u$, of size $d$, the mean frequency of its points in the union family $\U$ is at least $1/2$. For $d\ge3$ the excess is at least $M/(2d|\U|)$, where $M=\sum_{Y\ni u,\ Y\ {\rm legal}}|N(u)\setminus Y|$. In a graph of positive minimum degree the mean over neighbors of a minimum-degree vertex $u$ of $\Pr_{\F(G)}(\{u,v\}\subseteq Y)$ is at most half, strictly so for minimum degree at least three.
+\end{theorem}
+\begin{proof}
+When $d\le2$, fix the trace outside $u$. Every nonempty fiber contains its full trace by adjoining $u$. This pays for its empty trace in the score $2|A\cap u|-d$; all other scores are nonnegative. Now let $d\ge3$. On the remaining nodes let $\mathcal D$ be legal traces with $u$ absent, and $\mathcal R$ traces legal with $u$ present except possibly at $u$. Write $D=|\mathcal D|$, $L=|\mathcal R|-g$ where $g$ counts failures at $u$. For constrained $x\in N(u)$ let $B_x$ consist of traces in $\mathcal R$ containing $x$ but none of $N(x)-u$. These cover $\mathcal R\setminus\mathcal D$.
+
+We claim that at least $d|B_x|$ traces of $\mathcal R$ omit $x$. Fix $d-1$ neighbors $J$ of $x$ other than $u$, possible since $\deg x=s_x\ge d$. Delete $x$ from each input. The resulting bases remain legal except possibly at $u$, since no other present node relied on $x$. They avoid $J$. For fixed nonempty $T\subseteq J$, $k=|T|$, put $W=N(T)\setminus(J\cup\{u,x\})$. Group bases by coordinates outside $W$. In each group replace the set of $W$-traces by its upward closure, and insert $T$. New $W$-points have support in $T$. Each constrained $y\in T$ without support in $T+u$ has at least $k$ neighbors in $W$, since $x$ and $J\setminus T$ account for at most $d-k$. In an upward family, traces avoiding $k$ specified coordinates occupy at most fraction $2^{-k}$, by freely adjoining subsets of those coordinates. The union bound leaves at least fraction $1-k2^{-k}\ge1/2$. Each group thus gives at least half its number of bases, and outputs retain the group and $T$. With the empty trace included this gives factor $1+(2^{d-1}-1)/2\ge d$ for $d\ge4$. For $d=3$, if the two points of $J$ are adjacent the double trace is fully supported and both singles give half. Otherwise unsupported singles have two outside neighbors each, giving factors $3/4,3/4,1/2$ for the nonempty traces. Both totals reach three.
+
+Sum the claim over constrained neighbors and enlarge the right side to all neighbors. The omitted-neighbor incidences total $M+\deg(u)g$, since rejected traces omit every neighbor. Hence $d(L-D)\le M$. Total absent point incidences on $u$ are $dL-M$: private points are absent for $u\in Y$ and a shared point is absent exactly when both endpoints belong to $Y$. Dividing by $d(L+D)$ gives the margin. With no private points, the legal family consists of all graph edge-unions, and the absent probabilities are exactly the joint endpoint probabilities. For $d\ge3$ a legal pair comprising $u$ and one neighbor witnesses $M>0$. This local average strengthens the graph existence conclusion of Knill \cite{knill}.
+\end{proof}
+
+\paragraph{Limits of local averaging.}
+For the size pattern $[2,2,2,6]$ a short exhaustive certificate avoids assumptions about the placement of private points. Enumerate the $2^{\binom42}$ simple graphs on four labeled edge-nodes. Give each graph edge one bit shared by its endpoints, then give each node enough private bits to reach its prescribed size (skip a graph if this is impossible). At each mask $g$ update $S\gets S\cup\{s\mathbin{\mathrm{OR}}g:s\in S\}$ starting at $S=\{0\}$. One output on nine bits has twelve unions of total size $52$, giving normalized mean $52/108<1/2$. For direct replication, take the shared pairs of nodes $12,14,24$ (node $4$ has size six); the third node has two private points.
+
+Join the hubs of two windmills of two triangles each by a bridge. With both hubs absent there are $4^2$ edge-unions, with exactly one present there are $2\cdot15\cdot4$, and with both present $16^2$. Indeed a triangle at an absent hub admits only its base or nothing, whereas at a selected hub its two leaves are free subject to support of the hub. In the dual degree-two hypergraph the shared bridge point has frequency $(16+120)/392=136/392$. For the individual-edge strengthening identify one vertex of a four-cycle with the hub of a windmill of $m$ triangles. As $m$ grows, its hub is present with probability tending to one, since its multiplicities grow as $4^m$ versus $2^m$ without it. With the hub supported by a triangle, seven of eight patterns on the three other cycle vertices are possible (the isolated middle singleton is forbidden). Four contain the first neighbor. The incident edge thus tends to $4/7$ at a degree-two vertex. In the clique-of-hubs example, take ten mutually adjacent hubs, each with three attached triangles. For $j$ selected hubs the count is $\binom{10}{j}64^j8^{10-j}$, subtracting $10\cdot8^9$ when $j=1$ for lack of support. In the unrestricted term the conditional expected number of induced edges is $\binom j2+3j(1+1/4)+3(10-j)/2$: each selected hub has two independent leaf bits per triangle, while absent hubs allow only the empty or full base. The subtracted cases have expected $27/2$ edges. Division of the resulting sum by the total count and by $45+90$ gives a global edge average exceeding $0.522$, although the minimum degree is two.
+
+\begin{theorem}[Uniform hypergraphs]
+A linear $r$-uniform hypergraph of maximum degree two has $\E|A|\ge |V|/2$. If distinct edges without private points have dual distance at least three, it has complete size-dominance. For linear triples of maximum degree three the mean bound holds on incidence forests and holds strictly for a two-regular kernel with a pendant triple at every point when its cubic dual has girth at least nine.
+\end{theorem}
+\begin{proof}
+For $r=1$ use the cube, and for $r=2$ use Theorem~\ref{graph}. For $r\ge3$ let $W$ count absent points, namely selected private points and internal edges of $G[Y]$. Put $\lambda_v=r-\deg(v)/2$. Summing degrees gives
+\[
+ 2W-|V(H)|=\sum_v\lambda_v(2\,1_{v\in Y}-1)-|\partial Y|.
+\]
+Let $A_v,B_v$ count legal states invalidated by deleting or adding $v$, respectively. The sum of $2\,1_{v\in Y}-1$ is $A_v-B_v$ by cancellation. For each essential $v\in Y$ choose a constrained node having $v$ as unique internal neighbor. These witnesses are distinct and each pays $r-1$ distinct boundary edges. This covers $\lambda_v$ unless $\deg v=1$ (isolates never support a witness). In that case the excess is $1/2$ and $v$ and its witness $u$ form an isolated pair in $Y$. Delete the pair; adding $u$ alone is now invalid. At most $r$ preimages correspond to this event, determined by $v\in N(u)$. Thus its weight $\lambda_u=r/2$ covers the excess. Summation proves $\E W\le |V(H)|/2$.
+
+For separation, the stars of constrained nodes are disjoint. Legal states factor over these stars and remaining single nodes. Assign each nonspoke graph edge to either endpoint and count it as absent whenever that endpoint is selected, giving an upper bound $W^*$ on $W$. A single-node contribution is symmetric about half capacity. On a star let $x$ be the centre bit, $y_i$ the leaf bits, and $a_i\le r-1$ the number of private or assigned points on leaf $i$. Score $w=\sum a_i y_i+x\sum y_i$ has capacity $T=r+\sum a_i$. The full cube omits just the illegal centre-only state of score zero. Complementary states satisfy $w(z)+w(\bar z)\le T$. For each integer $0\le k<T$ one spare lower-tail state suffices to pay for deletion. With the first $j$ leaves selected let $L_j=\sum_{i\le j}a_i$. The two choices of centre realize $w(z)\le k<T-w(\bar z)$ on $[L_j,L_j+j)$ and $[L_j+j,L_j+r)$ respectively. These intervals cover $[0,T)$ since steps are at most $r-1$. Independent summation preserves stochastic order by conditioning one summand at a time. Thus $n-W\st n-W^*\st W^*\st W$.
+
+For a tree, maximal independent sets in the incidence graph correspond bijectively to unions: select uncovered points and all wholly contained edges. Maximality gives both inverse conditions. Give selected and unselected point nodes scores $-1,+1$ and edge nodes zero. Rooted subtree states count the root selected, unselected and supported by a child, or unselected requiring its parent. For child vectors $z_i=(a_i,b_i,c_i)$ their counts are
+\[
+ R(z_i)=\left(\prod(b_i+c_i),\ \prod(a_i+b_i)-\prod b_i,\ \prod b_i\right).
+\]
+The middle difference counts choices with at least one selected child. For total scores per state $D$, multilinearity gives the sum of the same expressions replacing each child in turn by its score vector, plus the root contribution. Point types $0,1,2$ count children; edge types $3,\ldots,8$ correspond to sorted child-type pairs. The integer matrices in Appendix~\ref{certtree} certify $10D\ge M_tz$ componentwise. Always $c\le a$, and at an edge node $a\le b+c$ by $c_i\le a_i$. Thus its vector lies in the cone generated by $(0,1,0),(1,0,1),(1,1,0)$ (coefficients $b-a+c,c,a-c$). Applying $R$ to the generating rays produces cones for each point and then each edge type. Nonnegative multilinearity makes tests on these generators sufficient at every depth. Root at an edge with at least two point leaves: removing point leaves from the tree leaves either one edge node or a tree whose leaves are edge nodes. Its children have types $0,0,t$. Only the first two root states are legal. The final test gives their nonnegative total score. Components multiply independently.
+
+For the cubic kernel write $C$ for the selected core points, i.e., edges of its cubic dual. Mark a dual node full when all three incident edges are in $C$. A core edge touched by a full node is covered. For $s$ covered edges the trace has $2^s$ extensions: their pendants are optional and other selected core edges require their pendant. A core edge absent, present uncovered, or covered contributes respectively $-3,3,1$ to the conditional mean surplus. Around a central edge expand binary trees to depth three from each endpoint. Girth nine prevents identifications and extra internal edges, which would give cycles of length at most eight. Condition on all exterior edge bits. Messages $(a,b,c)$ count the weights for parent edge absent, present with nonfull child, or present with full child, excluding the parent's own coverage factor. A leaf has normalized messages $(1,1,0)$ or $(1,0,2^j)$ for $j=0,1,2$: a full leaf newly covers $j$ of its exterior edges. The middle power is a convex combination of the endpoints. For two child messages $(a,b,c),(d,e,f)$ the parent gives
+\[
+ ((a+b+2c)(d+e+2f),\ ad+a(e+2f)+d(b+2c),\ 4(b+c)(e+f)).
+\]
+The three entries enumerate the alternatives for the two child edges, doubling each newly covered edge. At the centre the surplus numerator is $-3ad+3be+2(bf+ce+cf)$. Three rounds of multilinearity reduce positivity to pairs of 231 resulting messages; the exact minimum after division by $ad$ is $67744396032/270234665281$ (Appendix~\ref{certtree}). Every central edge therefore contributes positively.
+\end{proof}
+At degree four take the translates of $\{0,1,3\}$ on $\mathbb Z_8$ and one pendant triple with two private leaves at each point. Distinct directed differences ensure linearity. For each of the $256$ core traces $C$ put $s=|\bigcup_{e\subseteq C}e|$ using core edges only. Optional pendants at the covered points give $2^s$ extensions and conditional mean size $3|C|-s$. Summing $2^s$ by core size gives $(1,8,28,112,350,1024,1792,1024,256)$, and summing $2^s(6|C|-2s-24)$ gives $(-24,-144,-336,-1056,-1920,-3072,0,4096,2048)$. The resulting family has $4595$ members and surplus $-408$.
+\begin{theorem}[Designs and incidence duality]
+Every $2$-$(n,3,\lambda)$ design with $\lambda\ge1$ and $n>3$, and every Steiner system $S(2,4,n)$ with $n>4$, has strict mean size greater than $n/2$. For $S(2,5,n)$ the same holds at $21,25,41,45$ and all admissible $n\ge201$. Every self-dual point-block structure with all degrees and block sizes equal to $d>0$ has complete stochastic size-dominance, including all classical projective planes.
+\end{theorem}
+\begin{proof}
+Write $M_j$ for the number of missing $j$-sets. A missing set contains a witness point covered by no internal block. As in the star proof, sampling a $j$-subset of a missing $b$-set preserves a specified witness with probability $j/b$. Consequently
+\[
+ \frac{M_j}{j\binom nj}\ \ge\ \frac{M_b}{b\binom nb}\qquad(1\le j<b).
+\]
+The whole cube has zero surplus, so it suffices to show $\sum_j(n-2j)M_j>0$.
+
+In a triple design the link of a witness is $\lambda$-regular, and the remaining selected points form an independent set in that link. Comparing degrees on its two sides bounds this set by $(n-1)/2$. At even $n$ no missing size exceeds half and singletons contribute strictly. At $n=2m+1$, only layer $m+1$ can cost anything. Sampling gives
+\[
+ M_m\ge\frac m{m+1}M_{m+1},\qquad
+ M_{m-1}\ge\frac{m(m-1)}{(m+1)(m+2)}M_{m+1}.
+\]
+Since $3m(m-1)>m+2$ for $m\ge2$, these two layers suffice strictly whenever $M_{m+1}>0$. Otherwise use singletons. At $n=3$ the single block gives equality, as does a trivial one-block Steiner design.
+
+For Steiner block size $k$, put $s=k-1$, $m=(n-1)/s$, $D=2^s-1$ and $B=nm/k$. The petals of the blocks through a fixed witness partition all other points. The number of size-$j$ sets witnessed there is
+\[
+ h_j=[z^{j-1}]\,p_s(z)^m,\qquad p_s(z)=(1+z)^s-z^s .
+\]
+Counting witness incidences yields $nh_j/j\le M_j\le\min(\binom nj,nh_j)$. Below size $k$ or strictly between $k$ and $2k-1$ every nonempty set is missing. At $k$ exactly $B$ sets are generated. At $2k-1,2k$ at most $n\binom m2$ intersecting and $\binom B2-n\binom m2$ disjoint block pairs respectively generate a set, since three blocks require at least $3k-3>2k$ points.
+
+For $k=5$ there is a stronger low-layer count. In a minimal cover of a generated $j$-set by $t$ blocks, reserve one private point per block. The remaining $s'=j-t$ points meet each chosen block in four. Through each remaining point at most $\lfloor(s'-1)/3\rfloor$ blocks meet the remainder in four or more, by pair uniqueness. Thus there are at most $q=\lfloor s'\lfloor(s'-1)/3\rfloor/4\rfloor$ candidate blocks. The number of unions with such a cover is at most the smaller of $\binom Bt$ and $\binom n{s'}\binom qt$. Let $\mu$ be the minimum of $\sum_i\binom{d_i}2$ for $s'$ nonnegative integers summing to $4t$; balancing makes the $d_i$ differ by at most one. If $\mu>\binom t2$ no cover exists. At equality every pair of blocks meets and degrees are balanced. After choosing two meeting blocks ($5B(m-1)/2$ choices), at most $\lceil4t/s'\rceil-2$ additional blocks pass through their intersection, with $m-2$ possibilities; all others use one of at most $16$ point pairs on the two blocks. Divide by $\binom t2$ because every starting pair is eligible. When $\binom t2-\mu\le2$ and $t\ge6$, at least two blocks still meet all the others, since at most four blocks are incident with a missing pair. Use the same upper count without division and increase the degree ceiling by two (each unit above the balanced maximum costs at least one extra pair). Summing over $t$ gives the private-point Johnson bound.
+
+The order $201$ additionally uses the second moment of the witness count. For two fixed witnesses the common block leaves a proper subset of its $s-1$ other points. Of the other $m-1$ petals at the second witness, select $t=\lfloor(m-1+12)/13\rfloor$ whose groups of touched first-witness petals are disjoint. Greedy choice works because each touches four petals and conflicts with at most twelve others. Within such a group the four selected points that would complete the second block are forbidden jointly, giving polynomial $p_4^4-z^4p_3^4$: fixing one point in each first-witness petal leaves a proper subset of its other three points. Unused petals contribute $p_4$. Consequently the coefficient $h'_j$ of $z^{j-2}$ in $p_3(p_4^4-z^4p_3^4)^t p_4^{m-1-4t}$ bounds joint witnesses. Cauchy--Schwarz on witness counts gives $M_j\ge(nh_j)^2/(nh_j+n(n-1)h'_j)$ when $h_j>0$.
+
+Here is how the exact finite certificates combine the inequalities without numerical optimization. Given the resulting bounds $\ell_j,u_j$, put $w_j=j\binom nj$ and $c_j=n-2j$. Sampling gives a common $x\ge0$ between the upper layers' maximum $M_b/w_b$ and the lower layers' minimum $M_j/w_j$. Hence a universal lower bound is the minimum on $x\ge0$ of
+\[
+ \sum_{c_j\ge0} c_j\max(\ell_j,xw_j)
+ +\sum_{c_j<0}c_j\min(u_j,xw_j).
+\]
+This convex piecewise-linear function starts at $\sum_{c_j\ge0}c_j\ell_j$ with pre-breakpoint slope $\sum_{c_j<0}c_jw_j$. At each breakpoint its slope increases by $|c_j|w_j$. Appendix~\ref{certdesign} evaluates all breakpoints exactly. In particular for $41$ the box bounds alone suffice; for $45$ subtracting just the row $M_{22}-(w_{22}/w_{23})M_{23}\ge0$ already certifies positivity. For the longer finite ranges it suffices to compare $\sum_{2j<n}(n-2j)h_j/j$ with $\sum_{2j>n}(2j-n)h_j$.
+
+To pass from finite checks to all orders, condition on one witness and let $J$ have probabilities $h_j/D^m$. Its mean deficit is $d_0=n/2-\E J=(n-1)/(2D)-1/2$, by differentiating $p_s^m$. For $z>1$, Markov's inequality gives
+\[
+ \Pr(J\ge n/2)\le\sqrt z\,\rho^m,\qquad
+ \rho=p_s(z)/(Dz^{s/2}).
+\]
+The witness comparison in the preceding paragraph follows if $d_0>(n^2/4)\sqrt z\,\rho^m$: indeed $\E[(n/2-J)_+/J]\ge(2/n)d_0$, while $\E[(J-n/2)_+]\le(n/2)\Pr(J\ge n/2)$. For $k=4,5$ respectively use $z= e^{1/2},6/5$, starting at $n=520,4097$. To check the first bound with rationals one may also set $z=5/3$; this yields the same cutoff. In either rational choice verify at the stated order by squaring, and verify $\rho(1+s/n)^2<1$ there. This ratio decreases for subsequent steps of size $s$, while $d_0$ increases. Appendix~\ref{certdesign} gives the integer comparisons. Admissibility requires $s\mid n-1$ and $k\mid nm$; in any nontrivial system $n\ge k(k-1)+1$ since a point outside a block meets it along $k$ distinct blocks. Thus the checks exhaust the claimed orders.
+
+Finally, for a generated point set $A$ let $Y$ be the blocks meeting its complement. This gives a bijection to the dual family of unions of point stars: union of blocks outside $Y$ recovers $A$. Conversely for stars indexed by $T$, each marked block meets $T$, hence still meets the complement of the reconstructed set, and every unmarked block is inside that set. Counting incidences gives $d(n-|A|)\le d|Y|$. Self-duality identifies the size distributions of $Y$ and $A$, giving all increasing tests. In a linear structure with $d\ge2$ the complement of a point is generated, since every other point has a block avoiding it; there the inequality is strict. Point-line duality of $\mathrm{PG}(2,q)$ gives the assertion for every prime power $q$.
+\end{proof}
+\section{Sharp thresholds for disjoint minimal members}
+\begin{theorem}
+Let $\F$ be a finite nonempty union-closed family excluding the empty set, with exactly $k$ minimal members, pairwise disjoint and each of size at most $c$. A point of their union has strict majority for $(k,c)=(3,6)$ and $(4,3)$.
+\end{theorem}
+\begin{proof}
+Duplicate points with identical membership to pad each block to size $c$; a majority copy gives a majority original. Fix an exact outside trace. Each member in the fiber has at least one full block, and adjoining any block stays in the fiber. Score by the number of block points minus $kc/2$. The all-full trace occurs exactly once per nonempty fiber.
+
+For three six-point blocks a member with one full block and other trace sizes $b,c'<6$ has deficit $3-b-c'$, allowed to be negative. Charge the two double-full extensions by $g(b,c')$ and $g(c',b)$ respectively, the first filling the block of size $b$. Use $(3-b-c')/2$ except set $g(b,0)=0$ and $g(0,b)=3-b$ for $b=1,2$. These charges sum to the exact deficit. For a fixed double-full member with remaining trace of size $j$, incoming charge from one direction is at most
+\[
+ \begin{array}{c|rrrrrr}j&0&1&2&3&4&5\\\hline h(j)&3/2&3&1&0&0&0\end{array}.
+\]
+For $j=0,2$ only the empty incoming trace contributes positively. For $j=1$ the empty trace costs at most two. If $u$ singleton traces occur, triples of them yield distinct three-point union traces at charge $-1/2$, still below a full block. Thus the total is at most $2+(u-\binom u3)/2\le3$. For $j\ge3$ all charges are nonpositive. The remaining score is at least $3+j-2h(j)$, respectively $0,-2,3$ at $j=0,1,2$ and positive above. For each fixed pair of full blocks, $u$ singletons force $\binom u2$ doubletons, leaving at least $-2u+3\binom u2\ge-2$. The top trace contributes nine, so each fiber has score at least three.
+
+For four triples, negative traces have one full block and at most two additional points. With no extra points, charge one to each of the three extensions with three full blocks. With one extra point, charge $1/2$ to each of two double-full extensions preserving it, and one to the unique triple-full extension preserving it. With two points in the same partial block, charge one to its triple-full extension. With a singleton in each of two blocks, charge one to the unique double-full extension preserving both. These payments cover deficits $3,2,1,1$. A double-full recipient can have at most two sources, determined by the original full block, and a triple-full recipient has at most three. Their remaining traces distinguish the types. Thus the capacities for triple-full recipients with partial sizes $0,1,2$ are $3,4,5$ against charges at most three each. Double-full recipients with one or two partial singletons have capacities $1,2$ against charges at most $1,2$. The top retains score six. In both cases the sum over fibers is positive, forcing a strict majority among block points.
+\end{proof}
+
+\begin{theorem}[Co-singleton symmetrization]
+Suppose a union-closed trace family on $k$ labeled blocks of size $c$ contains a full block in every member and is stable under adjoining each full block. If the sum $b_i$ of the point counts in each block satisfies $2b_i<cF_0$, where $F_0$ counts the traces, there is a finite empty-set-free union-closed family with exactly these minimal members and with every block point strictly below half.
+\end{theorem}
+\begin{proof}
+Use $cL$ external tags $W$, $L$ per cyclic shift of the $c$ labels. With no tags allow all nonempty unions of entire blocks. With tags $W-w$ allow the base trace family simultaneously rotated by the shift assigned to $w$. With all tags present allow every trace containing at least one whole block. For $cL\ge2$ these fibers are distinct. Unions within a middle fiber stay there, distinct middle fibers join into the top, and adding a bottom member merely fills blocks. Every member contains a bottom block and the blocks are incomparable. Put
+\[
+ T=2^{kc}-(2^c-1)^k,\qquad
+ t=2^{kc-1}-(2^{c-1}-1)(2^c-1)^{k-1}.
+\]
+These are the top size and point count, obtained by subtracting traces missing a complete block in every coordinate. The whole size is $2^k-1+cLF_0+T$; each point in block $i$ occurs $2^{k-1}+Lb_i+t$ times. Strict negativity of the linear coefficient in twice the count minus size proves the claim.
+
+For explicit thresholds allow in each block either the full block or any subset of $h<c$ marked points, requiring at least one full block. Put $s=2^h$. Then $F_0=(1+s)^k-s^k$. An ordinary point occurs $(1+s)^{k-1}$ times; a marked point gains $(s/2)((1+s)^{k-1}-s^{k-1})$. Substitution gives
+\[
+\begin{array}{rr|r|rr|r|rr}
+ k&c&h&F_0&b_i&L&|\F|& f(x)\\\hline
+ 4&4&1&65&127&563&161306&80652\\
+ 3&7&2&61&211&3227&1426705&713350\\
+ 5&3&1&211&308&142&105878&52933
+\end{array}
+\]
+Every probability weighting supported on the blocks gives a convex combination of these sub-half frequencies, including weights chosen after inspecting the family. This proves universal sharpness of the first two size thresholds.
+\end{proof}
+
+\section{Open problems}
+For transitive families without a two-set the three-point tail leaves higher thresholds unsettled. For linear triples of maximum degree three, cycles outside the specified kernel construction remain a barrier. For arbitrary Euclidean three-dimensional configurations with four or more interior points, the two-copoint criterion gives an exact test for a chosen pair but no general existence theorem. For abstract antimatroids the projection identity leaves the existence of a small path filter open. The remaining nontrivial admissible orders for $S(2,5,n)$ in this analysis are
+\[
+ 61,\ 65,\ 81,\ 85,\ 101,\ 105,\ 121,\ 125,\ 141,\ 145,\
+ 161,\ 165,\ 181,\ 185.
+\]
+A failure of the witness bounds to certify one of these orders supplies no design with mean below half.
+
+\appendix
+\section{Integer induction and rational message tests}\label{certtree}
+The following two independent Python listings use only exact arithmetic. The first compares score vectors componentwise on every local type, including the final root acceptance test.
+{\footnotesize\begin{verbatim}
+from itertools import product, combinations_with_replacement as rep
+from math import gcd, prod
+
+def R(xs):
+    a = prod(b+c for a,b,c in xs)
+    total = prod(a+b for a,b,c in xs)
+    c = prod(b for a,b,c in xs)
+    return (a, total-c, c)
+
+def rays(xs):
+    return sorted({tuple(v // gcd(*x) for v in x) for x in xs if any(x)})
+
+G = [(0,1,0), (1,0,1), (1,1,0)]
+X = [rays(R(xs) for xs in rep(G,d)) for d in range(3)]
+pairs = list(rep(range(3),2))
+for a,b in pairs:
+    X.append(rays(R(xs) for xs in product(X[a],X[b])))
+
+M = [
+    (-2,-8,-8,    8,-8,-8,   18,-8,-8),
+    (11,-20,-21,  2,27,0,    10,-25,5),
+    (3,-10,-23,   5,18,10,   0,-9,-3),
+    (12,8,-8,    -12,-8,-8,  8,-8,-8),
+    (17,2,-8,    -25,7,-8,   5,-7,-8),
+    (17,2,-8,    -23,8,-8,   8,-8,-8),
+    (16,3,3,     -25,8,6,    5,-6,21),
+    (16,3,3,     -23,6,6,    3,-6,31),
+    (17,3,2,     -24,6,8,    6,-6,23),
+]
+
+def mat(t,z):
+    return tuple(sum(a*b for a,b in zip(M[t][i:i+3],z))
+                 for i in (0,3,6))
+
+def check(t, ids):
+    count = 0
+    for xs in product(*(X[i] for i in ids)):
+        z = R(xs)
+        v = [-10*z[0],10*z[1],10*z[2]] if t < 3 else [0,0,0]
+        for j,i in enumerate(ids):
+            u = R(xs[:j] + (mat(i,xs[j]),) + xs[j+1:])
+            v = [a+b for a,b in zip(v,u)]
+        if t == 9:
+            assert v[0]+v[1] >= 0
+        else:
+            assert all(a >= b for a,b in zip(v,mat(t,z)))
+        count += 1
+    return count
+
+count = sum(check(t,ids) for t in range(3) for ids in rep(range(3,9),t))
+count += sum(check(t,ids) for t,ids in enumerate(pairs,3))
+count += sum(check(9,(0,0,t)) for t in range(3))
+assert list(map(len,X)) == [1,3,5,1,2,3,5,10,13]
+assert count == 834
+\end{verbatim}}
+The next check tests all unordered pairs of terminal messages.
+{\footnotesize\begin{verbatim}
+from fractions import Fraction
+from itertools import combinations_with_replacement as pairs
+
+Z = [(1,1,0), (1,0,1), (1,0,4)]
+for _ in range(3):
+    Z = [((a+b+2*c)*(d+e+2*f),
+          a*d+a*(e+2*f)+d*(b+2*c),
+          4*(b+c)*(e+f))
+         for (a,b,c),(d,e,f) in pairs(Z,2)]
+
+assert len(Z) == 231
+assert min(Fraction(3*b*e+2*(b*f+c*e+c*f), a*d)-3
+           for (a,b,c),(d,e,f) in pairs(Z,2)) == Fraction(
+               67744396032, 270234665281)
+\end{verbatim}}
+\section{Exact design certificates}\label{certdesign}
+The following listing uses rational numbers for every division affecting a sign. The function computing the private-point bound implements the intersection and near-intersection cases in the proof. A binomial coefficient with more objects requested than available is zero.
+{\footnotesize\begin{verbatim}
+from fractions import Fraction as Q
+from math import comb
+def times(a,b):
+    v=[0]*(len(a)+len(b)-1)
+    for i,x in enumerate(a):
+        for j,y in enumerate(b): v[i+j]+=x*y
+    return v
+def power(a,m):
+    p=[1]
+    for i in range(m): p=times(p,a)
+    return p
+def certificate(k,n,p,private=None):
+    m=(n-1)//(k-1); B=n*m//k
+    h=([0]+p+[0]*n)[:n+1]
+    pairs=n*comb(m,2)
+    slope=0; value=0; changes={}
+    joint=[]
+    if (k,n)==(5,201):
+        a=[1,4,6,4]; b=[1,3,3]; t=(m-1+12)//13
+        g=power(a,4); sub=power(b,4)
+        for i,x in enumerate(sub): g[4+i]-=x
+        joint=[0,0]+times(times(b,power(g,t)),power(a,m-1-4*t))
+    for j in range(1,n+1):
+        N=comb(n,j); w=j*N; c=n-2*j
+        lo=Q(n*h[j],j); hi=min(N,n*h[j])
+        if j<k or k<j<2*k-1: lo=N
+        if j==k: lo=max(lo,N-B)
+        if j==2*k-1: lo=max(lo,N-pairs)
+        if j==2*k: lo=max(lo,N-comb(B,2)+pairs)
+        if private and c>0: lo=max(lo,N-private(n,m,B,j))
+        if joint and j<len(joint) and h[j]:
+            lo=max(lo,Q((n*h[j])**2,n*h[j]+n*(n-1)*joint[j]))
+        if c>=0:
+            value+=c*lo; x=Q(lo,w)
+        else:
+            slope+=c*w; x=Q(hi,w)
+        changes[x]=changes.get(x,0)+abs(c)*w
+    prev=0; low=value
+    for x,inc in sorted(changes.items()):
+        value+=slope*(x-prev); low=min(low,value)
+        slope+=inc; prev=x
+    return low
+def private(n,m,B,j):
+    if j in (1,2,3,4,6,7,8,11): return 0
+    if j==5: return B
+    count=0
+    for t in range(1,j+1):
+        s=j-t
+        if s<4: continue
+        q=s*((s-1)//3)//4
+        if q<t: continue
+        a,r=divmod(4*t,s)
+        mu=r*comb(a+1,2)+(s-r)*comb(a,2)
+        gap=comb(t,2)-mu
+        if gap<0: continue
+        bound=min(comb(B,t),comb(n,s)*comb(q,t))
+        if (gap==0 and t>=4) or (gap<=2 and t>=6):
+            cap=a+(r>0)+2*(gap>0)
+            ways=sum(comb(m-2,i)*comb(16,t-2-i)
+                     for i in range(min(cap-2,t-2,m-2)+1))
+            ways*=B*5*(m-1)//2
+            if gap==0: ways//=comb(t,2)
+            bound=min(bound,ways)
+        count+=bound
+    return min(count,comb(n,j))
+for k,cut in ((4,520),(5,4097)):
+    s=k-1; D=2**s-1; a=[comb(s,i) for i in range(s)]; p=[1]
+    for m in range(1,(cut-1)//s+1):
+        p=times(p,a); n=s*m+1
+        if n*m%k or n<k*k-k+1: continue
+        if k==5 and 61<=n<=185: continue
+        if (k==4 and n<61) or (k==5 and n<841):
+            fn=private if k==5 and n in (41,45) else None
+            assert certificate(k,n,p,fn)>0
+        else:
+            neg=sum((2*j-n)*v for j,v in enumerate(p,1) if 2*j>n)
+            pos=sum((n-2*j)*v for j,v in enumerate(p,1) if 2*j<n)
+            if 2*pos<=n*neg:
+                assert sum(Q((n-2*j)*v,j) for j,v in enumerate(p,1)
+                           if 2*j<n)>neg
+for s,n,z in [(3,520,Q(5,3)),(4,4097,Q(6,5))]:
+    D=2**s-1; m=(n-1)//s
+    rho2=((1+z)**s-z**s)**2/(D**2*z**s)
+    d=Q(n-1,2*D)-Q(1,2)
+    assert d**2>Q(n**4,16)*z*rho2**m
+    assert rho2*Q(n+s,n)**4<1
+\end{verbatim}}
+
+\section{Planar deletion test}\label{onion}
+Candidate generation uses rounded coordinates only to propose integer point sets. Every acceptance test uses integer determinants. The search discards collinear triples, so containment in a triangle is equivalent to strict agreement of the three orientation signs for any other point. By planar Carath\'eodory these tests recover the full closure. Accessibility on the complementary side implies that a closed set is a copoint exactly when it has one closed single-point extension.
+{\footnotesize\begin{verbatim}
+from itertools import combinations
+from math import sin,cos,pi
+def onion(P):
+    cross=lambda a,b,c: ((b[0]-a[0])*(c[1]-a[1])
+                         -(b[1]-a[1])*(c[0]-a[0]))
+    if len(set(P))<10: return False
+    if any(not cross(*t) for t in combinations(P,3)): return False
+    rules=[]
+    for T in combinations(range(10),3):
+        a,b,c=(P[i] for i in T)
+        mask=sum(1<<i for i in T)
+        for i,v in enumerate(P):
+            signs=[cross(a,b,v),cross(b,c,v),cross(c,a,v)]
+            if min(signs)>0 or max(signs)<0: rules.append((mask,1<<i))
+    K=[s|sum({x for t,x in rules if s&t==t}) for s in range(1024)]
+    C=[s for s in range(1024) if K[s]==s]
+    if len(C)!=363: return False
+    for m in C:
+        avoid=[1<<i for i in range(10) if not m>>i&1]
+        if sum(K[m|p]==m|p for p in avoid)!=1: continue
+        for p in avoid:
+            if all(K[s|p]&m==s for s in C if s&m==s): return False
+    return True
+def pent(R,phase):
+    return [(round(R*cos(2*pi*(i+phase)/5)),
+             round(R*sin(2*pi*(i+phase)/5))) for i in range(5)]
+assert any(onion(pent(R,0)+pent(R*t/5,1/4))
+           for R in range(1,364) for t in range(1,5))
+\end{verbatim}}
+
+\begin{thebibliography}{99}\raggedright
+\bibitem{ael} J. Aaronson, D. Ellis and I. Leader,
+\emph{A note on transitive union-closed families} (2020).
+\href{https://arxiv.org/abs/2010.08795}{arXiv:2010.08795}.
+\bibitem{knill} E. Knill, \emph{Graph generated union-closed families of sets} (1994).
+\href{https://arxiv.org/abs/math/9409215}{arXiv:math/9409215}.
+\bibitem{reinhold} J. Reinhold, \emph{Frankl's conjecture is true for lower semimodular lattices}, Graphs and Combinatorics (2000).
+\href{https://doi.org/10.1007/s003730050008}{doi:10.1007/s003730050008}.
+\bibitem{release} H. Wang, \emph{Operation Frankl 2026}, structural research records and finite verifiers (2026).
+\url{https://github.com/whyqwqwhy/frankl-union-closed-2026}.
+\end{thebibliography}
+\end{document}

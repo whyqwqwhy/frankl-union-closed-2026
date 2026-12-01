@@ -1,0 +1,330 @@
+{
+  "m": 8,
+  "range": "65..128",
+  "total_shards": 64,
+  "unsat": 64,
+  "sat": 0,
+  "wall_s": 86.28,
+  "shards": [
+    {
+      "size": 65,
+      "status": "UNSAT",
+      "elapsed_s": 26.92
+    },
+    {
+      "size": 66,
+      "status": "UNSAT",
+      "elapsed_s": 24.01
+    },
+    {
+      "size": 67,
+      "status": "UNSAT",
+      "elapsed_s": 24.18
+    },
+    {
+      "size": 68,
+      "status": "UNSAT",
+      "elapsed_s": 30.19
+    },
+    {
+      "size": 69,
+      "status": "UNSAT",
+      "elapsed_s": 26.08
+    },
+    {
+      "size": 70,
+      "status": "UNSAT",
+      "elapsed_s": 30.33
+    },
+    {
+      "size": 71,
+      "status": "UNSAT",
+      "elapsed_s": 32.57
+    },
+    {
+      "size": 72,
+      "status": "UNSAT",
+      "elapsed_s": 30.08
+    },
+    {
+      "size": 73,
+      "status": "UNSAT",
+      "elapsed_s": 32.39
+    },
+    {
+      "size": 74,
+      "status": "UNSAT",
+      "elapsed_s": 28.73
+    },
+    {
+      "size": 75,
+      "status": "UNSAT",
+      "elapsed_s": 32.31
+    },
+    {
+      "size": 76,
+      "status": "UNSAT",
+      "elapsed_s": 37.61
+    },
+    {
+      "size": 77,
+      "status": "UNSAT",
+      "elapsed_s": 35.67
+    },
+    {
+      "size": 78,
+      "status": "UNSAT",
+      "elapsed_s": 35.83
+    },
+    {
+      "size": 79,
+      "status": "UNSAT",
+      "elapsed_s": 35.39
+    },
+    {
+      "size": 80,
+      "status": "UNSAT",
+      "elapsed_s": 36.03
+    },
+    {
+      "size": 81,
+      "status": "UNSAT",
+      "elapsed_s": 37.89
+    },
+    {
+      "size": 82,
+      "status": "UNSAT",
+      "elapsed_s": 36.09
+    },
+    {
+      "size": 83,
+      "status": "UNSAT",
+      "elapsed_s": 32.87
+    },
+    {
+      "size": 84,
+      "status": "UNSAT",
+      "elapsed_s": 32.98
+    },
+    {
+      "size": 85,
+      "status": "UNSAT",
+      "elapsed_s": 37.86
+    },
+    {
+      "size": 86,
+      "status": "UNSAT",
+      "elapsed_s": 29.88
+    },
+    {
+      "size": 87,
+      "status": "UNSAT",
+      "elapsed_s": 37.92
+    },
+    {
+      "size": 88,
+      "status": "UNSAT",
+      "elapsed_s": 37.7
+    },
+    {
+      "size": 89,
+      "status": "UNSAT",
+      "elapsed_s": 34.31
+    },
+    {
+      "size": 90,
+      "status": "UNSAT",
+      "elapsed_s": 37.58
+    },
+    {
+      "size": 91,
+      "status": "UNSAT",
+      "elapsed_s": 31.98
+    },
+    {
+      "size": 92,
+      "status": "UNSAT",
+      "elapsed_s": 30.55
+    },
+    {
+      "size": 93,
+      "status": "UNSAT",
+      "elapsed_s": 33.26
+    },
+    {
+      "size": 94,
+      "status": "UNSAT",
+      "elapsed_s": 31.72
+    },
+    {
+      "size": 95,
+      "status": "UNSAT",
+      "elapsed_s": 34.28
+    },
+    {
+      "size": 96,
+      "status": "UNSAT",
+      "elapsed_s": 25.57
+    },
+    {
+      "size": 97,
+      "status": "UNSAT",
+      "elapsed_s": 32.35
+    },
+    {
+      "size": 98,
+      "status": "UNSAT",
+      "elapsed_s": 27.28
+    },
+    {
+      "size": 99,
+      "status": "UNSAT",
+      "elapsed_s": 22.42
+    },
+    {
+      "size": 100,
+      "status": "UNSAT",
+      "elapsed_s": 24.89
+    },
+    {
+      "size": 101,
+      "status": "UNSAT",
+      "elapsed_s": 23.72
+    },
+    {
+      "size": 102,
+      "status": "UNSAT",
+      "elapsed_s": 22.92
+    },
+    {
+      "size": 103,
+      "status": "UNSAT",
+      "elapsed_s": 23.31
+    },
+    {
+      "size": 104,
+      "status": "UNSAT",
+      "elapsed_s": 18.59
+    },
+    {
+      "size": 105,
+      "status": "UNSAT",
+      "elapsed_s": 28.19
+    },
+    {
+      "size": 106,
+      "status": "UNSAT",
+      "elapsed_s": 17.78
+    },
+    {
+      "size": 107,
+      "status": "UNSAT",
+      "elapsed_s": 22.87
+    },
+    {
+      "size": 108,
+      "status": "UNSAT",
+      "elapsed_s": 15.02
+    },
+    {
+      "size": 109,
+      "status": "UNSAT",
+      "elapsed_s": 17.17
+    },
+    {
+      "size": 110,
+      "status": "UNSAT",
+      "elapsed_s": 15.69
+    },
+    {
+      "size": 111,
+      "status": "UNSAT",
+      "elapsed_s": 15.19
+    },
+    {
+      "size": 112,
+      "status": "UNSAT",
+      "elapsed_s": 11.51
+    },
+    {
+      "size": 113,
+      "status": "UNSAT",
+      "elapsed_s": 12.77
+    },
+    {
+      "size": 114,
+      "status": "UNSAT",
+      "elapsed_s": 9.79
+    },
+    {
+      "size": 115,
+      "status": "UNSAT",
+      "elapsed_s": 9.45
+    },
+    {
+      "size": 116,
+      "status": "UNSAT",
+      "elapsed_s": 7.88
+    },
+    {
+      "size": 117,
+      "status": "UNSAT",
+      "elapsed_s": 8.69
+    },
+    {
+      "size": 118,
+      "status": "UNSAT",
+      "elapsed_s": 7.64
+    },
+    {
+      "size": 119,
+      "status": "UNSAT",
+      "elapsed_s": 6.6
+    },
+    {
+      "size": 120,
+      "status": "UNSAT",
+      "elapsed_s": 3.7
+    },
+    {
+      "size": 121,
+      "status": "UNSAT",
+      "elapsed_s": 4.17
+    },
+    {
+      "size": 122,
+      "status": "UNSAT",
+      "elapsed_s": 3.32
+    },
+    {
+      "size": 123,
+      "status": "UNSAT",
+      "elapsed_s": 3.28
+    },
+    {
+      "size": 124,
+      "status": "UNSAT",
+      "elapsed_s": 0.72
+    },
+    {
+      "size": 125,
+      "status": "UNSAT",
+      "elapsed_s": 0.7
+    },
+    {
+      "size": 126,
+      "status": "UNSAT",
+      "elapsed_s": 0.44
+    },
+    {
+      "size": 127,
+      "status": "UNSAT",
+      "elapsed_s": 0.34
+    },
+    {
+      "size": 128,
+      "status": "UNSAT",
+      "elapsed_s": 0.25
+    }
+  ]
+}

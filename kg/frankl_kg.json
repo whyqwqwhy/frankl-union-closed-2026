@@ -1,0 +1,163 @@
+{
+  "project": "Operation Frankl — Swarm-Blasting the Union-Closed Sets Conjecture",
+  "as_of": "2026-11-30",
+  "compute_node": {
+    "gpu": "NVIDIA GeForce RTX 5090 D (32 GB VRAM, sm_120, PyTorch 2.8.0+cu128)",
+    "cpu_cores": 208,
+    "effective_vcpus": 24,
+    "solvers_verified": [
+      "PyTorch+CUDA",
+      "CaDiCaL195 (pysat)",
+      "HiGHS 1.16.0 (highspy)",
+      "Z3",
+      "mpmath 1.3.0",
+      "numba 0.68.1",
+      "g++ OpenMP C++20",
+      "nvcc sm_120",
+      "Lean 4 v4.16.0 (/root/autodl-tmp/lean4/bin/lean)"
+    ]
+  },
+  "budget_status": {
+    "gpt62_shots_used": 16,
+    "gpt62_shots_cap": 36,
+    "gpt62_shots_remaining": 20,
+    "note": "16/36 used (Shots #1-#16 all completed & audited!). 20/36 strategic reserve remaining.",
+    "shot_log": [
+      "Shot 1 (gpt-6.2-astra, phase1_breakthrough): Unified elimination of ALL rho_c = 4 (Branch B + C) for n >= 11.",
+      "Shot 2 (gpt-6.2-sol, phase1_breakthrough): Complete self-contained proof of FULL Height-5 Empty-Set-Free Frankl Conjecture (ZERO external n <= 10 citation).",
+      "Shot 3 (gpt-6.2-astra, phase3_redteam): Cross-model audit of Sol's Height-5 proof + 2-line parity fix for r = 0.",
+      "Shot 4 (gpt-6.2-sol, phase1_breakthrough): Height-free Lemma 1 (p_v >= 3 + 2(t - f(z_v))), Height-6 non-coatom classification, Prop 6 killing 3-non-coatom triples.",
+      "Shot 5 (gpt-6.2-astra, phase1_breakthrough): Asymmetric Cylinder-Product (< 4/9), Non-Abelian Transpose-Isomorphism Criterion, Small-Generator Reduction.",
+      "Shot 6 (gpt-6.2-sol, phase2_hard_lemmas): Eliminated M1, low-height a >= 2 & mu <= q, rho_c = 6; four-chain saturation eq.(2), exact external formula eq.(8).",
+      "Shot 7 (gpt-6.2-sol, phase2_hard_lemmas): Eliminated ALL low-height H(G_i) <= 3 at Height 6 (r > 0, all mu, a, d=a); All-High coatom/single-miss/eq.(10), b_1 <= d-q. Audited AIRTIGHT.",
+      "Shot 8 (gpt-6.2-astra, phase2_hard_lemmas): (1) Arbitrary-height 3 disjoint minimals |M_i| <= 6 => strict majority (universally sharp!); (2) 2-orbit cyclic {0..k},{0..k-1,k+1} on Z_n; (3) Finite-group single-orbit delta <= 4 + Dihedral; (4) Height-free edge-compression eq.(4)-(5). Audited AIRTIGHT.",
+      "Shot 9 (gpt-6.2-astra, phase2_hard_lemmas): Audited AIRTIGHT. (1) REFUTED Transitive Covering Bijection (55-pt affine CEX, Z_59 CEX); (2) Cycle+edge-covered graph Size-Dominance + 2-regular Covering Bijection; (3) Single-orbit Abelian Size-Dominance + finite-group gap delta <= L/(8 log_2 L); (4) Lattice kappa(j) & universal JF v MF.",
+      "Shot 10 (gpt-6.2-sol, phase2_hard_lemmas): Audited AIRTIGHT. (1) Height-6 ALL r = 0 eliminated; (2) Height-6 eq.(6) gamma_i >= gamma_j + gamma_k + L - a; (3) 4 disjoint minimals |M_i| <= 3 => strict majority (universally sharp!); (4) ALL linear 3-uniform Delta <= 2 => E[|A|] >= |V|/2 (generalized by Commander to ALL r >= 2!).",
+      "Shot 11 (gpt-6.2-sol, phase2_hard_lemmas): 5090D + Commander audited AIRTIGHT. (1) REFUTED Bounded-Lattice SMZ & 2-Opt Atom Survival (88-elem & 121-elem); (2) Sharp Day Doubling Preservation Lemma (3d <= n+2); (3) REFUTED Antimatroid Maximal-JI half-bound (34-set) & fiber>=2 (8-elem); (4) PROVED JF(A) = MF(C) for ALL Directed-Graph Search Antimatroids.",
+      "Shot 12 (gpt-6.2-astra, phase2_hard_lemmas): 5090D + Commander audited AIRTIGHT. (1) Layer-by-Layer UC Deficit |M_j| >= |M_{r+1-j}|; (2) Complete Stochastic Size-Dominance for EVERY UC family H >= E(G) of ANY graph G with delta(G) >= 1 (also yields Complete Stochastic Size-Dominance for EVERY transitive UC family containing a 2-set!); (3) REFUTED general linear 3-uniform E[|A|] >= |V|/2 at Delta=4 (24-vtx, |F|=4595, surp=-408); (4) ALL 3-uniform 2-designs 2-(n,3,lambda); (5) ALL S(2,k,n) for n >= N(k) (completed by Commander for ALL S(2,4,n) in exact Fraction arithmetic!); (6) Complete Stochastic Size-Dominance for ALL self-dual (d,d)-regular hypergraphs (incl. ALL PG(2,q)).",
+      "Shot 13 (gpt-6.2-sol, phase2_hard_lemmas): Commander audited 100% AIRTIGHT! (1) KILLED Height-6 rho_c = 5 whenever all triple-avoiding fibers have height 2 (via 3*eta_2 disjoint 3-support injection, N_3 >= 10 + 3(N_2 - 10) contradicting 5-coord balance!); (2) KILLED Height-6 All-High (any q) & Mixed-Height (q=0) whenever max_i gamma_i <= 2, AND KILLED ALL r > 0 branches with gamma_1 = gamma_2 = gamma_3 = 1; (3) KILLED M2(a) for d < m + p_u (proved d >= m + p_u >= m + 3 + 2*delta) and derived exact M2(b) frequency inequality b_1 + c_{12} - k_3(w) <= c_{13} + d - 3 (with k_3(w)=0 for non-coatom C_w).",
+      "Shot 14 (gpt-6.2-astra, phase2_hard_lemmas): Commander + RTX 5090 D audited 100% AIRTIGHT! (1) PROVED MF(C(P)) (= Frankl's Conjecture) for ALL finite planar Euclidean convex geometries P in R^2 (including collinearities!) via Double-Copoint Boundary Recovery (m_- n m_+ <= B <= partial K); (2) PROVED Antimatroid Fiber Compensation == JF(A) (= MF(C)) via exact bijection proj_{U\\P}(A) <-> up(P), plus PROVED JF(A) for ALL acyclic alternative-prerequisite antimatroids; (3) PROVED E[|A|] >= |V|/2 for ALL Delta<=3 linear 3-uniform hypertrees/hyperforests (834-case pure-integer cone-induction certificate PASSED!) + strict E > |V|/2 for ALL 2-regular linear 3-uniform kernels + full pendants with dual cubic girth >= 9 (231-case exact Fraction PASSED!); (4) PROVED Complete Stochastic Size-Dominance for ALL linear r-uniform Delta<=2 hypergraphs whose zero-private edges are at dual distance >= 3; (5) Independently refuted Adaptive Top-(c-1) at (4,4) and (3,7).",
+      "Shot 15 (gpt-6.2-sol, phase2_hard_lemmas): Commander audited 100% AIRTIGHT! (1) KILLED ALL Height-6 rho_c = 5 whenever all join-irreducibles have private support size <= 1 (covers ALL |K|=5, including arbitrary height-3 triple-avoiding fibers!) via exact support-monotonicity b_I <= b_J & N_k^+/C(5,k) nondecreasing; (2) Proved for general rho_c = 5 that EVERY non-critical C_w is a coatom and N_5^+ >= |U| - 5; (3) KILLED M2(a) external non-coatom witnesses z_u in E_2 u E_3 and proved pairwise-disjointness of Q(z) (z in E_i); (4) Proved exact disjoint missing-block inequality |B|(L - K_B) <= sum_{w in B} o(w) <= R_3 - 3 & sum_B K_B <= |H| for M2(b); (5) Constructed 5 explicit height-6 local obstruction models proving local frequency arguments alone (without global f(w)<=t on auxiliary w) cannot kill multi-support rho_c=5 or remaining M2.",
+      "Shot 16 (gpt-6.2-astra, phase2_hard_lemmas): Commander audited 100% AIRTIGHT! (1) PROVED EVERY minimum-size hyperedge u of EVERY finite linear Delta(H)<=2 hypergraph (arbitrary non-uniform sizes & private vertices!) has AVERAGE vertex frequency >= 1/2 (with explicit margin M/(2d|U|)), yielding avg_{v in N(u)} Pr_{F(G)}({u,v}<=Y) <= 1/2 (strict for delta(G)>=3) for EVERY min-degree vertex u of EVERY finite simple graph G! (2) PROVED MF(C(P)) for ALL finite Euclidean point sets P in R^d (ALL dimensions d>=1!) with Car(C(P)) <= 2 via face reduction + independent axes; (3) PROVED MF(C(P)) for ALL 3D Euclidean point sets P in R^3 with <= 3 strict interior points (arbitrary boundary degeneracies) & all R^d with 1..3 relative-interior points; (4) Proved exact criterion (5)-(6) for relaxed double-copoint injectivity and symbolically verified 8-pt 3D Adv Tet+3-tri+p in Q(sqrt2,sqrt3)."
+    ]
+  },
+  "key_discoveries": [
+    {
+      "id": "FRANKL-H5-FULL-THEOREM",
+      "front": "beta2_height5",
+      "status": "LEAN4_CERTIFIED_ZERO_SORRY",
+      "statement": "COMPLETE END-TO-END MECHANICALLY CERTIFIED PROOF of Frankl's Conjecture for ALL finite empty-set-free union-closed families of height H(F) <= 5 (H(A) <= 6 with emptyset), ZERO external citations. Lean 4 v4.16.0: 3,679 lines, ZERO Mathlib, ZERO sorry, SHA-256 a7d27f774a6ed4fd74566457703fc1c251c5e704c7eb89d851ab77ea6a30902.",
+      "files": [
+        "docs/THEOREM_HEIGHT5_COMPLETE.md",
+        "lean4/FranklHeight5.lean",
+        "lean4/lean4_height5_certificate.txt"
+      ]
+    },
+    {
+      "id": "FRANKL-ALL-GRAPH-UC-STOCHASTIC-DOMINANCE",
+      "front": "full_graphs_and_2sets",
+      "status": "PROVEN_AND_AUDITED_AIRTIGHT",
+      "statement": "HEADLINE THEOREM (Astra Shot #12 §1-2 + Transitive Corollary): Let G=(V,E) be ANY finite graph with delta(G) >= 1 and H subseteq 2^V ANY nonempty union-closed family containing E(G) (in particular ALL F(G), ALL UC families whose 2-sets cover V, AND ALL transitive UC families containing ANY 2-set!). Then E_{S in H}[f(|S|)] >= E_{S in H}[f(|V|-|S|)] for EVERY nondecreasing f (Complete Stochastic Size-Dominance & E[|S|] >= |V|/2).",
+      "files": [
+        "runs/shot12_uc_graph_lin3_s2kn_astra_out.md"
+      ]
+    },
+    {
+      "id": "FRANKL-CONVEX-GEOMETRY-SUITE",
+      "front": "lattice_bounded_and_cg",
+      "status": "PROVEN_AND_5090D_CERTIFIED",
+      "statement": "SEVEN COMPLETE CONVEX GEOMETRY / ANTIMATROID THEOREMS (MF(C) = JF(A), opposite direction of Reinhold 2000!): (1) ALL Finite Planar Euclidean Convex Geometries P in R^2 (including collinear & boundary points! Astra #14 §2A); (2) ALL Finite Euclidean Convex Geometries P in R^d (ALL dimensions d >= 1!) with Car(C(P)) <= 2 (Astra #16 §3); (3) ALL 3D Euclidean Point Sets P in R^3 with <= 3 strict interior points (arbitrary boundary degeneracies) & ALL R^d with 1..3 relative-interior points (Astra #16 §2.1 & §3); (4) ALL Acyclic Alternative-Prerequisite Antimatroids (Astra #14 §2B, strictly subsuming Directed-Graph Search Antimatroids Sol #11 §2.3 & max-path-len <= 2); (5) ALL Poset Double-Shelling Convex Geometries (Commander 8-line Book Proof + Astra #16 §2.2); (6) ALL Chordal-Graph Vertex-Shelling Convex Geometries (Commander 15-line Book Proof + Astra #16 §2.2 minimal clique separator); (7) Exact Bijection proj_{U\\P}(A) <-> up(P) proving Fiber Compensation == JF(A). Also Sharp Day Doubling Preservation Lemma (3d <= n+2, Sol #11 §1.3) & Bounded-Lattice |M(L)| <= n-d <= 2d-3 under 3d >= n+3 (W20-3D).",
+      "files": [
+        "runs/shot16_graph_edge_car2_3d_astra_out.md",
+        "runs/shot14_delta3_sizedom_antimatroid_euclid_astra_out.md",
+        "runs/shot11_bounded_lattice_cg_sol_out.md",
+        "solvers/wave18b_euclidean_and_chordal_delinj.py",
+        "solvers/wave18c_verify_chordal_and_onion55.py"
+      ]
+    },
+    {
+      "id": "FRANKL-ALL-S24N-AND-2DESIGNS-AND-PG2Q",
+      "front": "full_designs_and_hypergraphs",
+      "status": "PROVEN_AND_EXACT_RATIONAL_CERTIFIED",
+      "statement": "HEADLINE DESIGN THEOREMS (Astra #12 §4-6 + Commander Private-Point Johnson Bound & Exact Rational Closure): Strict E_{A in <D>_u}[|A|] > n/2 (and Frankl) for: (1) ALL 3-uniform 2-designs 2-(n,3,lambda) (all lambda>=1, n>3); (2) EVERY Steiner system S(2,4,n) for ALL admissible n > 4 (100% exact Fraction dual certs for n=13..52; exact Fraction 1/|B| witness averaging for n=61..520; analytical Chernoff t=1/2 for all n>=469); (3) ALL S(2,5,n) for n=21, 25, 41 (exact Fraction +0.2196, 0 LP rows!), 45 (exact Fraction +0.1678, 1 LP row via Private-Point Johnson Bound!) and ALL n>=201 (only 14 finite values 61..185 remain!) and ALL S(2,k,n) for n>=N(k); (4) Complete Stochastic Size-Dominance for ALL self-dual (d,d)-regular hypergraphs (incl. ALL PG(2,q) & all self-dual (n_3) configs).",
+      "files": [
+        "runs/shot12_uc_graph_lin3_s2kn_astra_out.md",
+        "certificates/wave17e_s2kn_exact_rational_cert.py",
+        "certificates/wave18e_close_all_s25n_s26n.py",
+        "certificates/wave21g_private_point_johnson_s25.py"
+      ]
+    },
+    {
+      "id": "FRANKL-LINEAR-HYPERGRAPH-SUITE",
+      "front": "full_hypergraph",
+      "status": "PROVEN_AND_5090D_VERIFIED",
+      "statement": "HEADLINE LINEAR HYPERGRAPH THEOREMS: (1) ALL non-uniform linear Delta(H) <= 2 hypergraphs (arbitrary edge sizes & arbitrary private vertices!): EVERY minimum-size hyperedge u has AVERAGE vertex frequency >= 1/2 (with explicit margin M/(2d|U|), Astra #16 §1 + Commander 4-line d<=2 proof; equivalently EVERY minimum-degree vertex u of EVERY finite simple graph G has avg_{v in N(u)} Pr_{F(G)}({u,v}<=Y) <= 1/2, strict for delta(G)>=3!); (2) ALL linear r-uniform Delta(H) <= 2 (all r >= 2) satisfy E[|A|] >= |V|/2 (Sol #10 §5 + Commander); (3) Complete Stochastic Size-Dominance for ALL linear r-uniform Delta(H) <= 2 whose zero-private hyperedges are at dual distance >= 3 (Astra #14 §1B; merged 2-center & 3-center blocks verified 0/2,360 fails!); (4) ALL linear 3-uniform hypertrees/hyperforests with Delta(H) <= 3 satisfy E[|A|] >= |V|/2 (Astra #14 §1A 834-case pure-integer cert PASSED!); (5) ALL 2-regular linear 3-uniform kernels + full pendants with dual cubic girth >= 9 satisfy strict E[|A|] > |V|/2 (Astra #14 §1A 231-case exact Fraction PASSED!).",
+      "files": [
+        "runs/shot16_graph_edge_car2_3d_astra_out.md",
+        "runs/shot14_delta3_sizedom_antimatroid_euclid_astra_out.md",
+        "runs/shot10_h6_and_k4_lin3_sol_out.md",
+        "certificates/wave20b_verify_shot14_and_attack_frontiers.py",
+        "solvers/wave21b_girth_mergedblock_localcond.py"
+      ]
+    },
+    {
+      "id": "FRANKL-UNIVERSAL-SHARPNESS-DISJOINT-MINIMALS",
+      "front": "full_disjoint_minimals",
+      "status": "PROVEN_AND_5090D_CERTIFIED",
+      "statement": "COMPLETE UNIVERSAL CHARACTERIZATION OF MAJORITY INSIDE UNION OF k PAIRWISE-DISJOINT MINIMAL ELEMENTS: Astra #8 (k=3, c<=6) & Sol #10 (k=4, c<=3) force strict majority inside U M_i; Commander's 6-line Co-Singleton Symmetrization Meta-Theorem proves UNIVERSAL SHARPNESS (refuting ALL weightings supported on U M_i, adaptive or non-adaptive!): explicit UC families with EXACT minimal elements M_1..M_k where EVERY x in U M_i has freq < 1/2 at (k=4,c=4, |F|=161,306), (k=3,c=7, |F|=1,426,705), (k=5,c=3, |F|=105,878).",
+      "files": [
+        "certificates/wave19a_cosingleton_sharpness.py",
+        "runs/shot8_full_and_nonabelian_astra_out.md",
+        "runs/shot10_h6_and_k4_lin3_sol_out.md"
+      ]
+    },
+    {
+      "id": "FRANKL-H6-CUMULATIVE-KILLS",
+      "front": "beta2_height6",
+      "status": "PARTIAL_REDUCTIONS_OPEN",
+      "statement": "Height-6 Empty-Set-Free Frankl cumulative audited kills (Shots #4, #6, #7, #10, #13, #15 + W16-1C): M1, rho_c=6, ALL low-height H(G_i)<=3, ALL r=0, ALL rho_c=5 with all-height-2 fibers (Shot #13 §1), ALL rho_c=5 with |K|=5 or single-support join-irreducibles (Shot #15 §1.2, incl. arbitrary height-3 fibers!), ALL All-High (any q) & Mixed-Height (q=0) with max_i gamma_i <= 2 (Shot #13 §3), ALL r>0 with gamma_1=gamma_2=gamma_3=1 (Shot #13 §3), M2(a) with d < m+p_u (Shot #13 §2) and external non-coatom z_u (Shot #15 §2.1), a<=1 with >=2 nonempty high E_i. Plus Shot #15 §2.2 disjoint missing-block inequality |B|(L-K_B)<=R_3-3 and 5 explicit local obstruction models proving global f(w)<=t on auxiliary w is essential for final closure. Exact SAT confirms UNSAT for rho_c=5 (n<=7, t<=30), All-High & M2 (n<=6).",
+      "files": [
+        "runs/shot15_h6_rho5_m2_sol_out.md",
+        "runs/shot13_h6_final_kill_sol_out.md",
+        "solvers/wave18f_h6_rho5_check.py",
+        "solvers/wave18g_h6_sat_and_maxdeg_hypergraph.py"
+      ]
+    },
+    {
+      "id": "FRANKL-JI8-CERTIFIED",
+      "front": "beta3_bounded_ji",
+      "status": "EXACT_SAT_CERTIFIED",
+      "statement": "WORLD-RECORD EXACT-SAT THEOREM: Every finite lattice L with |J(L)| <= 8 satisfies Frankl's Conjecture (|J|<=7 unconditional 25.06s; |J|=8 unconditional |L|>=47 via CaDiCaL195 + Roberts-Simpson <=46).",
+      "files": [
+        "certificates/wave13d_sat_ji8_65to128.py",
+        "certificates/wave13e_sat_ji8_47to64.py"
+      ]
+    },
+    {
+      "id": "FRANKL-TRANSITIVE-AND-DIHEDRAL",
+      "front": "gamma_transitive",
+      "status": "PROVEN_AND_AUDITED_AIRTIGHT",
+      "statement": "Audited Transitive & Group Theorems: (1) COMPLETE TRANSITIVE k=3 SIZE-DOMINANCE (|F_{>=n-3}| >= |F_{<=3}| for ALL finite transitive UC families on [n], ALL n >= 1! Commander's 4-case Link-Cover Theorem on tau(G_v) + Astra #12 §2 corollary; transitivity is sharp via K_8^(3)+2 pendants n=12: |E|=58, L=57); (2) Complete Stochastic Size-Dominance for ALL transitive UC families containing ANY 2-set (Astra #12 §2 corollary); (3) Complete Size-Dominance for ALL single-orbit Abelian families (Astra #9); (4) Finite-group single-orbit delta<=4 & growing gap delta<=L/(8 log_2 L) (Astra #8/#9); (5) ALL Dihedral D_{2m} single-orbit R = A u sB with |A|<=2 or |B|<=2 (W19-2D); (6) 2-orbit cyclic {0..k},{0..k-1,k+1} on Z_n (Astra #8); (7) Transitive k=2 Size-Dominance (W14-2B).",
+      "files": [
+        "runs/shot8_full_and_nonabelian_astra_out.md",
+        "runs/shot9_covering_bij_and_jsd_astra_out.md",
+        "runs/wave19_deepseek_16_summary.md",
+        "certificates/wave21a_verify_trans_k3_and_explore_k4_delta2.py"
+      ]
+    }
+  ],
+  "killed_dead_ends": [
+    "Coordinatewise independent k-copy + C_3 Shannon entropy & exponential size-tilted second distribution nu_beta: exact ceiling C* = 0.3828852599667978 (W19-1A + wave19e).",
+    "One-block J_+-weighted entropy & independent Bern(q) subset-of-J_+ entropy (W14-4A).",
+    "Plain OR-convolution zeta/Fourier (W14-4D), generating-polynomial log-concavity/Lorentzian (Fano n_4=0).",
+    "Bounded-Lattice Strong Meet-Zero (SMZ) & 2-Opt Atom Survival (Sol #11: 88-elem & 121-elem); Average MI down-set size (C_3[[0,1]]: 8/3 > 5/2); Balanced up/down witness (F_5); |M(L)| <= ell(L) under 3d >= n+3 (B_4 + 4-atom fan, n=21, d=8, W20-3D).",
+    "Antimatroid Maximal-JI half-bound (Sol #11: 34-set) & every-maxJ fiber-size>=2 (8-elem 155-set); Euclidean R^2 single-element deletion-injection (Onion 5+5, n=10, |C|=363, del_inj=0); 3D R^3 2-copoint boundary-contained intersection m_1 n m_2 <= partial K (Adv Tet+3-tri+p, n=8, wave20c; relaxed injectivity STILL holds!). Universal abstract 2-copoint injectivity: (3+3), n=12, |A|=2459, Car=4, 2cop_inj=0 (wave22e).",
+    "Transitive Covering Bijection / Cross-Intersecting |I'| + |J'| <= |M| (Astra #9: 55-pt affine CEX & Z_59 CEX); non-transitive 3-uniform L(H) >= |E(H)| (K_8^(3)+2 pendants n=12: |E|=58, L=57).",
+    "General linear 3-uniform E[|A|] >= |V|/2 for arbitrary Delta & B_e-dropped toggling inequality (Astra #12: 24-vtx Delta=4 CEX, |F|=4595, surp=-408).",
+    "Non-uniform linear Delta <= 2 average size ([2,2,2,6] -> 0.4815), ALL deg-2 >= 1/2 (Double Windmill W_2-W_2 bridge freq = 136/392 = 0.3469), ALL edges incident to min-deg vertex <= 1/2 (W_m + C_4 -> 4/7 = 0.5714, wave20c), and global edge average <= 1/2 even at delta(G)>=2 (K_10+3tri: 0.5226, K_15+3tri: 0.5644, wave21a).",
+    "ALL Adaptive / non-uniform weightings supported on U M_i for disjoint minimals at (k=3,c=7), (k=4,c=4), (k=5,c=3) (REFUTED by Commander's Co-Singleton Symmetrization Meta-Theorem & Astra #14 §3!).",
+    "Height-6 M2(b) naive disjoint-charging sum bound sum_{w in S} k_3(w) <= |{A in F_1 u F_{12}: u in A}| (REFUTED by W20-1C 5-elem height-6 CEX).",
+    "Non-UC edge-closed star K_{1,2} Size-Dominance; 3-uniform 1-edge hyperstar-block lemma ({empty,{1},{1,2,3}}); 2-(n,4,lambda) link being a 2-(n-1,3,lambda) design (W18-1D).",
+    "Naive single-vertex fiber charging for linear 3-uniform delta >= 3 (-1/6 on Fano) & local witness charging for 3-regular r-uniform (2/3 obstruction, W17-1A)."
+  ]
+}

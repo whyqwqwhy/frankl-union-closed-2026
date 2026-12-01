@@ -1,0 +1,505 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs,array}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\Lw}{\mathcal L}
+\newcommand{\emp}{\varnothing}
+\newcommand{\pow}{\mathcal P}
+\newcommand{\code}[1]{\nolinkurl{#1}}
+\hypersetup{pdfauthor={Hanyu Wang},pdftitle={Frankl's Union-Closed Sets Conjecture for Height-5 Families (Formally Certified in Lean 4), Bounded Join-Irreducibles |J(L)| <= 8, and Structural Reductions at Height 6},pdfsubject={Union-closed families, finite lattices, and Lean 4}}
+
+\title{Frankl's Union-Closed Sets Conjecture for Height-5 Families (Formally Certified in Lean 4), Bounded Join-Irreducibles \(\lvert J(L)\rvert\le 8\), and Structural Reductions at Height 6}
+\author{Hanyu Wang\\[2pt]
+  \small The Hong Kong Polytechnic University\\
+  \small \href{mailto:hanyu-wang.wang@connect.polyu.hk}{hanyu-wang.wang@connect.polyu.hk}\\
+  \small ORCID \href{https://orcid.org/0009-0004-1815-0098}{0009-0004-1815-0098}}
+\date{December 1, 2026}
+
+\begin{document}
+\maketitle
+\begin{center}
+\small \url{https://github.com/whyqwqwhy/frankl-union-closed-2026}
+\end{center}
+\begin{abstract}
+We prove that every finite nonempty union-closed family of nonempty sets of height at most five has an element in strictly more than half its members. A self-contained proof is accompanied by a Lean 4 kernel verification using only the core library. We also prove the lattice form of Frankl's conjecture for at most eight join-irreducibles, using exact Boolean satisfiability computations and the theorem for families of at most \(46\) sets. At empty-set-free height six we derive structural exclusions and give five finite constructions that identify limits of specific local counting arguments. Four constructions preserve the designated critical frequencies and the positive deletion-witness imbalance while auxiliary coordinates exceed half-frequency. The fifth exhibits collisions under support extension.
+\end{abstract}
+
+\section{Introduction and main results}
+
+Frankl's conjecture, generally dated to 1979, asserts that every finite union-closed family \(\A\) with a nonempty member contains a coordinate present in at least half of its members \cite{roberts}. Height \(H\) counts the members in a longest strict inclusion chain, and \(H(\emp)=0\) for the empty family. Tian proved the height-four result in the empty-set-free convention and developed structural reductions at height five \cite{tian}. Roberts and Simpson established the bound of \(46\) members \cite{roberts}. Gilmer proved the first positive universal frequency constant, \(0.01\), using Shannon entropy \cite{gilmer}. The October 2026 result of Costa and Sadhu gives the universal lower bound \(0.3828852549667978\) \cite{costa}.
+
+\begin{theorem}[Empty-set-free height five]\label{th:h5}
+Let \(\F\) be a finite nonempty union-closed family of nonempty finite sets. If \(H(\F)\le5\), there is a coordinate belonging to strictly more than \(|\F|/2\) of its members.
+\end{theorem}
+
+\begin{corollary}\label{cor:h6}
+If \(\A\) is finite and union-closed, contains \(\emp\) and a nonempty member, and \(H(\A)\le6\), a coordinate occurs in at least \(|\A|/2\) members.
+\end{corollary}
+\begin{proof}
+Removing \(\emp\) lowers the height by one. Apply Theorem~\ref{th:h5} and use integrality of the frequency.
+\end{proof}
+
+\begin{theorem}[At most eight join-irreducibles]\label{th:sat}
+Every finite lattice \(L\) with at least two elements and \(|J(L)|\le8\) has a meet-irreducible \(m_0\) with \(\lvert\downarrow m_0\rvert\le |L|/2\).
+\end{theorem}
+
+\begin{theorem}[Reductions at empty-set-free height six]\label{th:h6}
+Suppose a height-six counterexample exists and choose one lexicographically minimizing the number of sets and then the ground-set size. Its critical cover number belongs to \(\{3,4,5\}\). Every private critical triple has \(r>0\) and at least one height-four double-avoidance fiber. At most one coordinate of such a triple has a non-coatom avoiding set. The following additional conditions hold.
+\begin{enumerate}
+\item For critical cover number five, some triple-avoidance fiber on any minimum cover's private coordinates has height three, and some join-irreducible has support of size at least two on those coordinates. In particular, the critical set has size greater than five.
+\item For a private triple with all three avoiding sets coatoms, if the singleton fibers have fixed traces outside their common coordinate set, some double-support fiber has at least three members. This covers all-high triples and mixed-height triples with no external coordinates. For any private triple, the three double-support fibers cannot all have size one.
+\item For a triple with one non-coatom, label its extra omitted coordinate \(u\) as in Section~\ref{sec:m2}. If all \(u\)-pair lower endpoints have full support, then \(d\ge m+p_u\), and any external deletion witness is a coatom coordinate. Otherwise, the nonempty omission blocks of Section~\ref{sec:m2} are disjoint and satisfy \(|B|(L-K_B)\le R_3-3\).
+\end{enumerate}
+The five explicit local models in Section~\ref{sec:models} exhibit support-extension collisions or unbounded positive deletion imbalance under the specified local conditions.
+\end{theorem}
+
+\begin{remark}
+The value \(0.3828852599667978\ldots\) is a ceiling for the one-bit entropy comparison discussed in Section~\ref{sec:frontier}. The computations reported here confirm the plateau for the tested extensions. The two displayed decimals differ by \(5.0\times10^{-9}\) at the displayed precision.
+\end{remark}
+
+\section{Preliminaries and height-free tools}\label{sec:tools}
+
+Fix a height cap \(h\), or omit the cap, and consider a minimal counterexample to the strict-majority assertion for empty-set-free families. Write \(U=\bigcup\F\), \(n=|U|\), and \(f_{\mathcal H}(v)=|\{A\in\mathcal H:v\in A\}|\) for a subfamily \(\mathcal H\). Put \(f=f_{\F}\). A coatom is a maximal proper member below \(U\). For active \(v\in U\) define
+\[
+ C_v=\bigcup\{A\in\F:v\notin A\}.
+\]
+Every active coordinate is avoided somewhere in a counterexample, since a universal coordinate has a strict majority.
+
+A singleton \(\{v\}\) gives a strict majority by the injection \(A\mapsto A\cup\{v\}\) from avoiding members into containing members, with \(\{v\}\) outside the image. A two-element member \(\{v,w\}\) also gives a strict majority. The same injection maps members missing both coordinates to members containing both, with one extra target, and \(f(v)+f(w)-|\F|\) equals the difference of these two counts. Families of one or two members have a common coordinate. If \(|\F|=2t+1>1\), removing an inclusion-minimal member preserves union closure and leaves all frequencies at most \(t\), contradicting minimality. Thus \(|\F|=2t\ge4\). Put \(K=\{x:f(x)=t\}\), the set of \emph{critical} coordinates.
+
+A member \(B\) is join-irreducible in the empty-set-free family if \(B=A\cup A'\) with \(A,A'\in\F\) implies \(B=A\) or \(B=A'\). Deleting one or two such members leaves a nonempty union-closed subfamily whose strict-majority witness has original frequency \(t\) and avoids all deleted members. By induction under inclusion, every member is a union of join-irreducibles below it. Taking such a decomposition of \(U\) shows that \(K\) has a cover by join-irreducibles. Its minimum size, \(\rho_c\), is at least three by deletion and at most \(h\), since each member of a minimum cover \(B_1,\dots,B_{\rho_c}\) has a private critical coordinate \(x_i\) absent from all other cover members. Successive unions of the \(B_i\) give a strict chain. In particular, \(|K|\ge3\). A private critical triple will mean distinct \(x_1,x_2,x_3\in K\) with members \(B_i\) such that \(B_i\cap X=\{x_i\}\) for \(X=\{x_1,x_2,x_3\}\).
+
+\begin{lemma}[Height-free projection lemma]\label{lem:proj}
+For \(v\in U\) let
+\[
+ P_v=\{A\in\F:v\notin A,\ A\cup\{v\}\in\F\},\qquad
+ p_v=|P_v|,\qquad q_v(z)=f_{P_v}(z).
+\]
+There is a deletion witness \(z_v\in C_v\) with
+\[
+ p_v\ge 1+2\bigl(t-f(z_v)+q_v(z_v)\bigr)
+      \ge 3+2(t-f(z_v)).
+\]
+Moreover \(C_v\in P_v\), \(C_v\cup\{v\}\) is its unique upper cover, the coordinate incidence vectors and the \(C_v\) are pairwise distinct, and \(K\setminus\{v\}\subseteq C_v\).
+\end{lemma}
+\begin{proof}
+Delete \(v\) from each member. The image has no empty member and is union-closed. A strict chain \(D_1\subsetneq\cdots\subsetneq D_\ell\) in the image lifts to the cumulative unions of arbitrarily chosen preimages of \(D_1,\dots,D_\ell\), since their images are the distinct \(D_i\). The projection decreases the lexicographic measure and respects the height cap. Its size is \(2t-p_v\), and a coordinate \(z\ne v\) has projected frequency \(f(z)-q_v(z)\). Minimality supplies a witness with \(p_v>2(t-f(z)+q_v(z))\), so \(p_v>0\). Taking the union of any pair's upper endpoint with \(C_v\) gives \(C_v\cup\{v\}\in\F\). Every proper superset of \(C_v\) in \(\F\) contains \(v\), proving uniqueness of the cover. If \(z\notin C_v\), all sets containing \(z\) contain \(v\), and all \(p_v\) upper endpoints omit \(z\). Hence \(f(z)\le f(v)-p_v\le t-p_v\), a contradiction. Thus \(z_v\in C_v\) and \(q_v(z_v)\ge1\), giving both bounds. In particular \(p_v=3\) or \(4\) forces \(f(z_v)=t\) and \(q_v(z_v)=1\).
+
+A projection pair for \(v\) distinguishes its incidence vector from every other coordinate's vector. A member avoids \(v\) exactly when it lies below \(C_v\), so the avoiding sets are distinct as well. Finally, \(x\in K\setminus\{v\}\) absent from \(C_v\) would imply containment of the \(x\)-incidence family in the \(v\)-incidence family. The inequality \(f(x)=t\ge f(v)\) forces equality, which contradicts separation.
+\end{proof}
+
+For two different \(x,y\in K\), write \(G_{xy}\) for the family avoiding both, and \(T_{xy}\) for its top (the union of its members). Equal half-frequencies imply that the double-avoidance and double-containment counts are equal. Double containment includes \(U\) and each \(C_w\) for \(w\notin\{x,y\}\), hence \(|G_{xy}|\ge n-1\). A nonempty union-closed family of height at most two has pairwise disjoint nonempty omissions from its top among the proper members. Indeed, any two distinct proper members have union equal to the top, since otherwise a three-member chain results. Consequently \(H(G_{xy})\le2\) forces \(|G_{xy}|=n-1\), \(T_{xy}=U\setminus\{x,y\}\), and \(C_x=U\setminus\{x\}\), \(C_y=U\setminus\{y\}\).
+
+\section{Proof of Theorem \ref{th:h5}}\label{sec:h5}
+
+\paragraph{Coatoms and three traces.}
+Work in a minimal counterexample for \(h=5\). If \(G_{xy}\) has a three-chain ending at \(T=T_{xy}\), it extends by \(C_x\), which contains \(y\). Were \(C_x\) not a coatom, it would extend further by \(C_x\cup\{x\}\) and \(U\), giving a six-chain. Thus \(C_x\) is a coatom and \(C_x\cup\{x\}=U\); the height-two case was settled above. If \(P=U\setminus T\) has size at least three, the three-chain exists. For \(p\in P\), \(T\subsetneq C_p\) because \(C_p\) contains at least one of \(x,y\). The same chain shows that \(C_p\) is a coatom, hence \(C_p=U\setminus\{p\}\). If \(A\cap P\ne\emp\) and \(p\in P\setminus A\), then \(T\subsetneq T\cup A\subseteq C_p\subsetneq U\). The chain forces \(T\cup A=C_p\), so \(A\cap P=P\setminus\{p\}\). The possible traces are therefore \(\emp,P\setminus\{p\},P\).
+
+\paragraph{Three private coordinates.}
+Choose any three private coordinates from a minimum cover. For \(I\subseteq[3]\), let \(\F_I=\{A:A\cap X=\{x_i:i\in I\}\}\), using \(\F_i,\F_{ij}\) for singleton and double supports. Define
+\[
+ \begin{gathered}
+ R=U\setminus X,\quad m=|R|,\quad G_i=\F_\emp\cup\F_i,\quad M_i=\bigcup G_i,\\
+ E_i=R\setminus M_i,\quad Y=R\cap M_1\cap M_2\cap M_3,\quad r=|Y|.
+ \end{gathered}
+\]
+These definitions also apply at height six. At height five each \(H(G_i)\le3\) by appending \(C_{x_j},U\), where \(j\ne i\). The top \(M_i\) contains \(x_i\). If \(E_i\ne\emp\), the three-trace rule applies to \(E_i\cup\{x_j,x_k\}\). If some \(w\in E_i\cap E_j\), the sets avoiding both \(w\) and the remaining \(x_k\) would be exactly \(G_i\) and also exactly \(G_j\), by the rule. This contradicts \(x_i\in M_i\setminus M_j\). Thus the \(E_i\) are disjoint. The same rule shows that every member of \(\F_i\) contains every \(E_j\) for \(j\ne i\), since its trace on the missing block for \(G_j\) contains \(x_i\) and omits \(x_k\). In particular \(\F_i\) has a fixed trace outside \(Y\) and the empty-support fiber consists of subsets of \(Y\). If \(r=0\), the latter is empty and each singleton fiber has size one. But \(|G_i|\) equals the double-containment count, and \(U,C_{x_i}\) already give two members there. This parity argument covers \(r=0\) without a ground-set-size bound.
+
+\paragraph{Low-support omissions.}
+Write \(a,b,c,d\) for the numbers of sets with supports of size \(0,1,2,3\), respectively, and \(\Lw\) for the low-support subfamily (support size at most one). The two equations \(a+b+c+d=2t\) and \(b+2c+3d=3t\) give \(|\Lw|=t+d-a\). The distinct full-support members \(U,C_w\) for \(w\in R\) give \(d\ge m+1\). For \(z\in Y\), write \(e(z)\) for the number of empty-support members omitting \(z\), \(s_i(z)\) for the number of singleton-\(i\) members omitting it, and \(s(z)=\sum_i s_i(z)\). Write \(f_2,f_3\) for the double- and full-support frequencies. Then
+\begin{equation}
+ f(z)-t=d-a-s(z)-e(z)+f_2(z)+f_3(z).\label{eq:freq}
+\end{equation}
+Choose \(v\in Y\) minimizing \(s(v)+e(v)\), breaking ties by largest \(f(v)\). If \(w\in Y\setminus\{v\}\) and \(v\notin C_w\), then every set containing \(v\) contains \(w\), so \(w\) has at least its low-support frequency and strictly greater global frequency, contrary to the choice. For \(w\in R\setminus Y\), some \(M_i\subseteq C_w\) contains \(Y\). Thus \(f_3(v)\ge m\). All three \(C_{x_i}\) contain \(Y\), and occupy distinct double supports. In particular at height five we may use the weaker inequalities
+\begin{equation}
+ d\ge r+1,\qquad s(z)+e(z)\ge d-a+r+3\quad(z\in Y).\label{eq:low5}
+\end{equation}
+
+The empty-support fiber has height at most two by extending any chain with successive unions with \(B_1,B_2,B_3\). If \(a\ge2\), its top \(M_0\) has \(a-1\) disjoint nonempty omissions, so \(a\le r+1\). For every \(A\in\F_i\), \(M_0\cup A=M_i\); otherwise a proper member below \(M_0\), followed by \(M_0,M_0\cup A,M_i\), gives a four-chain in \(G_i\). If \(z\in Y\setminus M_0\), then \(s(z)=0,e(z)=a\), and \eqref{eq:low5} gives \(2a\ge d+r+3\ge2r+4\). Therefore \(M_0=Y\). With the trivial cases \(a=0,1\) included, \(a\le r+1\) and \(e(z)\le1\).
+
+\begin{lemma}[Counting from shared representatives]\label{lem:reps}
+Suppose each \(H(\F_i)\le3\) and the three critical avoiding sets contain \(Y\). For each \(i\) put \(\D_i=\{M_i\setminus A:A\in\F_i\}\). Fix \(u\in Y\). When \(s_i(u)>0\), let \(L_i(u)\) be the least member of \(\D_i\) containing \(u\). Choose a representative from each difference \(D\setminus L_i(u)\) with \(D\in\D_i\) strictly above \(L_i(u)\), forming \(N_i\), or put \(N_i=\emp\) when \(s_i(u)=0\). Write \(M=\sum_{i<j}|N_i\cap N_j|\). If \(v\in Y\) is outside \(L_i(u)\cap L_j(u)\) whenever \(N_i\cap N_j\ne\emp\), then \(f_2(v)\ge 3+M\). An extra member can be counted for any pair with both \(L_i(u),L_j(u)\) defined if the union of their preimages and all unions associated with shared representatives contain \(v\).
+\end{lemma}
+\begin{proof}
+The complement families contain \(\emp\), are intersection-closed, and have height at most three. The minimum \(L_i(u)\) is the intersection of all members containing \(u\). Two different strict supersets intersect in \(L_i(u)\), since a larger intersection gives a four-chain beginning at \(\emp\). Their differences are disjoint and \(|N_i|=(s_i(u)-1)_+\), where \(x_+=\max(x,0)\). Also \(L_i(u)\) is minimal nonempty when \(s_i(u)\ge2\), as a proper nonempty subset below it gives a four-chain. Distinct minimal nonempty members of an intersection-closed family are disjoint.
+
+For each \(w\in N_i\cap N_j\) take the union of the singleton preimages of the two supersets associated with \(w\). It omits \(u,w\) and contains all other shared representatives, so these unions are distinct. The union of the two minimum preimages omits \(u\) but contains all shared representatives, so it is distinct as well. If \(v\notin L_i(u)\), disjoint differences on side \(i\) imply at most one of the representative unions omits \(v\), and the minimum union contains \(v\). The same argument holds on side \(j\). The minimum union replaces a lost member or gives the stated bonus if all representative unions contain \(v\). Different support pairs are disjoint, and the three critical avoiding sets contain \(u,v\), so are counted in addition.
+\end{proof}
+
+At height five \(\D_i\subseteq 2^Y\). It follows from the disjoint differences that \(s_i(z)\le r-|L_i(z)|+1\le r\) whenever \(s_i(z)>0\). If \(a\le1\), \eqref{eq:low5} gives \(s(z)\ge2r+2\), so all \(s_i(z)\ge2\) and \(r\ge2\). Take \(v\) maximizing \(f\) on \(Y\), so \(f_3(v)\ge r\) by separation. Since \(\sum_i|L_i(v)|\le3(r+1)-s(v)\le r+1\), there is a \(u\) in at most one of these minima. Indeed \(v\) lies in all three, and even two incidences for every other point would give at least \(2r+1>r+1\). Minimal nonempty blocks are disjoint or equal in each fiber, so \(v\) lies in at most one \(L_i(u)\). For a representative coordinate of multiplicity \(k\in\{0,1,2,3\}\), \(\binom{k}{2}\ge2k-3\), giving \(M\ge2s(u)-3r-3\). Using Lemma~\ref{lem:reps}, \eqref{eq:freq}, \eqref{eq:low5}, and \(s(v)\le3r\) now yields
+\[
+ f(v)-t\ge 3(d-a-r)+6-2e(u)-e(v)\ge3.
+\]
+
+For \(a\ge2\), partition \(Y\) into the omissions of the proper empty-support members and their remainder if nonempty. There are at least two blocks because the proper members are nonempty. Take \(u\) maximizing \(s(u)\), let \(Q\) be its block, and take \(v\) maximizing \(f(v)\) on \(Y\setminus Q\). If \(Q\) is an omission block, intersecting \(L_i(u)\) with \(Q\) preserves it by minimality. This intersection belongs to \(\D_i\) because union with the corresponding empty-support member preserves singleton support. If \(Q\) is the remainder, intersect with every omission block instead. Those intersections are empty when \(s_i(u)\ge2\), by minimal nonemptiness. Thus \(L_i(u)\subseteq Q\) on every side with \(s_i(u)\ge2\). The representative lemma applies and \(\binom{k}{2}\ge k-1\) gives \(f_2(v)\ge s(u)-r+1\).
+
+If \(Q\) is an omission block, \(Y\setminus Q\) witnesses \(v\in C_w\) for \(w\in Q\), and maximal frequency handles the other coordinates of \(Y\setminus\{v\}\). Hence \(f_3(v)\ge r\) and \(f(v)-t\ge d-a+s(u)-s(v)+1-e(v)\). This is positive if \(d>a\). If \(d=a\), then \(m=r\) and \(a=d=r+1\). The omission blocks are all singletons. Each \(C_w\) for \(w\in Y\) contains \(X\) and \(Y\setminus\{w\}\); these sets and \(U\) exhaust the full-support fiber, so no full-support member misses two points of \(Y\). If one \(s_i(u)=0\), the representative bound improves by one because \(\sum |N_i|\ge s(u)-2\). Otherwise all \(L_i(u)=\{u\}\), and some \(\D_i\) has no member containing both \(u,v\), since three such members would yield a full-support union omitting both. On any pair involving that \(i\), the bonus in Lemma~\ref{lem:reps} applies. Both alternatives give \(f(v)>t\).
+
+For the remainder \(Q\), \(|Q|\le r-a+1\le d-a\), and maximality gives \(f_3(v)\ge r-|Q|\) from \(U\) and avoiding sets outside \(Q\). In addition, \(v\in C_u\). Otherwise every singleton-support member omitting \(u\) omits \(v\), and \(s(u)\ge s(v)\) forces equality of these two subfamilies. By \eqref{eq:low5}, \(s(u)\ge r+3\) since \(e(u)=0\), so some \(s_i(u)\ge2\). Equality then puts \(v\) in \(L_i(u)\subseteq Q\), impossible. Counting \(C_u\) as an extra set gives
+\[
+ f(v)-t\ge d-a-|Q|+s(u)-s(v)+2-e(v)\ge1 .
+\]
+All cases contradict the counterexample condition, proving Theorem~\ref{th:h5}.
+
+\paragraph{Direct four-private-coordinate count.}
+For completeness, the four-cover argument gives a second exclusion of the large residual case of \(\rho_c=4\). Let \(m=|U\setminus X|\) temporarily for four private coordinates \(X\), let \(n_j\) count support size \(j\), and write \(m_i=|\F_i|\). The empty-support height is at most one, singleton height at most two, and the family with support contained in a pair \(I\) has height at most three. Extend chains by the remaining generators for the first two facts and by a critical coatom and \(U\) for the third. Let \(M_i,Q_I\) be the singleton and pair tops. If \(m_i\ge2\) and \(A\in\F_j\), \(j\ne i\), then \(M_i\cup A=Q_{\{i,j\}}\) by extension of the two-chain ending at \(M_i\).
+
+Choose one representative from each disjoint singleton omission block and call the resulting set \(S_i\). The critical balance \(2n_0+n_1=n_3+2n_4\), with \(n_3\ge4,n_4\ge m+1,n_0\le1\), gives \(\sum_i|S_i|=n_1-4\ge2m\). Thus \(\sum_{i<j}|S_i\cap S_j|\ge m\) by \(\binom{k}{2}\ge k-1\). For \(m\ge7\) some intersection contains distinct \(u,v\). In each of these two singleton fibers there is a member missing \(u\) and containing \(v\), and vice versa, from the distinct omission blocks. For a pair support \(I\) meeting these two indices, two members omitting both \(u,v\) would give a four-chain: take a proper one below their union, add the singleton member missing \(u\) and containing \(v\), then append \(Q_I\). As \(Q_I\) contains both, the total frequency of \(u,v\) in this fiber is at least its size. In the remaining pair, the subfamily omitting both has height at most two: a three-chain could be extended by the same singleton member, then the coatom omitting the other shared index, then \(U\). Its disjoint omissions in the remaining \(m-2\) coordinates give size at most \(m-1\).
+
+Each singleton fiber misses a given \(w\in\{u,v\}\) at most once. For a nonsingleton fiber at another index this follows by taking \(A\) missing \(w\) from one shared fiber and using \(M_i\cup A=Q_{\{i,j\}}\ni w\), followed by disjointness of omissions. The four coatoms contribute eight incidences, and \(U,C_u,C_v\) contribute at least four since the singleton witnesses give \(u\in C_v,v\in C_u\). The resulting total is at least \(2n_1+n_2-m+5\). Subtracting \(2t\) gives \(n_4-3n_0-m+5\ge3\). For \(m\le6\), any three of the four private coordinates already meet the hypotheses of the preceding uniform proof, including its \(r=0\) argument. This closes the small residual case without a separate finite-ground-set theorem.
+
+\section{Machine certification in Lean 4}\label{sec:lean}
+
+The standalone file \code{lean4/FranklHeight5.lean} has 3,679 lines and uses Lean 4 v4.16.0 with implicit core \code{Init}. It has no Mathlib dependency, no \code{sorry}, and no custom axioms. The release source and its archived copy have identical bytes. Their computed SHA-256 is
+\begin{center}
+\small\texttt{a7d27f774a6ed4fd74566457703fc1c251c5e704c7eb789d851ab77ea6a30902}.
+\end{center}
+The verification record \code{runs/lean4_height5_certificate.txt} reports exit code zero in \(21.143\) seconds. Both public theorems, \code{FranklH5.frankl_height5} and \code{FranklH5.frankl_height6_with_empty}, report exactly the kernel axiom dependencies \code{propext}, \code{Classical.choice}, and \code{Quot.sound}.
+
+Sets are Boolean predicates on \code{Fin n}; families are duplicate-free lists. Strict inclusion is expressed by inclusion and inequality. Frequency is a filter length, and height bounds prohibit explicit strict chains. The source minimizes a natural-valued weight that orders counterexamples by family length and then by active coordinate count. The first 1,711 lines, also in \code{FranklH5Core.lean}, establish finite-set calculus, minimality, separation, critical coatoms, the trace rule and private witnesses. The next block, mirrored in \code{FranklH5Part2.lean}, defines \code{H5Setup} and the support-fiber infrastructure. The last block, mirrored in \code{FranklH5Part3.lean}, establishes the counting lemmas, the contradictions for \(a\le1\) and \(a\ge2\), and the public results. The separate \code{FranklBranchC.lean} verifies a conditional branch in its own namespace. The standalone theorem proceeds through three private coordinates and calls neither that branch nor the direct four-coordinate count.
+
+From the repository root an independent check with Elan and the recorded version is
+\begin{verbatim}
+elan toolchain install leanprover/lean4:v4.16.0
+lean +leanprover/lean4:v4.16.0 lean4/FranklHeight5.lean
+sha256sum lean4/FranklHeight5.lean
+wc -l lean4/FranklHeight5.lean
+\end{verbatim}
+The final two \code{print axioms} commands are embedded in the source. Compute the digest on the archived bytes, as line-ending conversion changes the digest.
+
+\section{Exact SAT certification for bounded join-irreducibles}\label{sec:sat}
+
+In a finite lattice, meet-irreducibles are proper elements that cannot be written as a meet of two strictly larger elements. Every element is the meet of the meet-irreducibles above it, with the empty meet equal to the top, by downward induction. The map
+\[
+ a\longmapsto\{m_0\in\operatorname{MI}(L):a\nleq m_0\}
+\]
+is therefore injective, and sends joins to unions. The frequency of \(m_0\) is \(|L|-|\downarrow m_0|\), which proves the applicability of the \(46\)-member theorem. Conversely, a finite union-closed system with a bottom is a lattice, where a meet is the join of the common lower bounds. For any coordinate omitted somewhere, its maximum avoiding set is a proper lattice member, and every member below it omits the coordinate. In particular for the usual formulation containing \(\emp\), any meet-irreducible \(m_0\) has a unique upper cover \(m_0^+\); choose a coordinate in \(m_0^+\setminus m_0\). Its avoiding sets are exactly the members at or below \(m_0\), since the union of any avoiding member with \(m_0\) would otherwise contain \(m_0^+\).
+
+Let \(j=|J(L)|\). The map \(a\mapsto\{i\in J(L):i\le a\}\) embeds \(L\) into \(2^{[j]}\) as an intersection-closed family of size \(N=|L|\) containing \(\emp,[j]\). This follows by the dual join-generation property. For each mask \(S\), use a variable \(x_S\) for membership. Impose the bottom and top unit clauses, a totalizer for \(N-2\) explicitly selected interior masks, and clauses
+\[
+ \neg x_A\vee\neg x_B\vee x_{A\cap B}
+\]
+for incomparable masks. For a proper mask \(M\), a flag \(r_M\) can be true only if a selected pair of strict supersets meets in \(M\). A pair indicator implies membership of both masks, and \(r_M\) implies that some such indicator is true. If \(x_M\) is true and \(r_M\) false, impose a totalizer giving at least \(\lfloor N/2\rfloor+1\) selected submasks (including \(M,\emp\)). If \(2^{|M|}\) is smaller than that bound, force \(r_M\) whenever \(M\) is selected. In the searched ranges the bottom must be meet-reducible, since its principal ideal has size one. A counterexample lattice yields a satisfying assignment, and any satisfying assignment gives an intersection-closed lattice violating the frequency condition. Auxiliary implications suffice in this direction because they forbid false witnesses of reducibility.
+
+The eight-coordinate scripts also require for each \(i\) a selected pair \(S,S\cup\{i\}\) with \(i\notin S\). This is necessary: the masks of the join-irreducible \(i\) and of its unique lower cover differ exactly in \(i\). The lower-range script also includes coordinate-separation clauses, automatically satisfied by the embedding. Both scripts sort coordinates in decreasing lexicographic order by
+\[
+ \left(x_{[8]\setminus\{i\}},
+   \sum_{k\ne i}x_{[8]\setminus\{i,k\}}\right).
+\]
+These scores are equivariant under relabeling; threshold variables encode the second score and implications compare it only on ties in the first. Each orbit therefore retains a representative.
+
+For \(j=8,N\ge129\), a meet-irreducible in a counterexample needs downset size at least \(65\), forcing its mask to have seven coordinates. A family whose meet-irreducibles are seven-element masks consists of their intersections, with the empty meet equal to \([8]\). The bottom \(\emp\) forces all eight seven-element masks to occur, so the family is Boolean. Each coatom then has downset size \(128=N/2\), a contradiction. The same argument with six-element masks excludes \(j=7,N\ge65\). If \(j\le6\) and \(N>46\), the bound exceeds \(2^4=16\). For \(j=6\) this again forces all meet-irreducibles to be coatoms and gives a Boolean lattice, and for \(j\le5\) no proper mask can meet the bound.
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Range & Method & Recorded outcome\\
+\midrule
+\(N\le46\) & Roberts--Simpson & Mathematical theorem\\
+\(j\le7,\ N>46\) & CaDiCaL195 and large-size argument & \(25.06\) s (project summary)\\
+\(j=8,\ 47\le N\le64\) & CaDiCaL195 & 18 UNSAT, \(1213.89\) s\\
+\(j=8,\ 65\le N\le128\) & CaDiCaL195 & 64 UNSAT, \(86.28\) s\\
+\(j=8,\ N\ge129\) & Coatom argument & Mathematical exclusion\\
+\bottomrule
+\end{tabular}
+\caption{The recorded SAT wall times refer to the original runs.}
+\label{tab:sat}
+\end{table}
+
+For the seven-coordinate SAT range \(47\le N\le64\), the original run is represented by \code{solvers/wave11c_sat_ji7_unconditional_cert.py} and the archived \code{wave11c_uncond_ji7_33to64.json}. Its symmetry key is the pair of membership bits for a coatom mask and the corresponding singleton mask. The aggregate timing of \(25.06\) seconds is reported in \code{kg/frankl_kg.json}. For eight coordinates, the sources are \code{solvers/wave13e_sat_ji8_47to64.py} and \code{solvers/wave13d_sat_ji8_65to128.py}; their per-size results appear in \code{runs/wave13e_uncond_ji8_47to64.json} and \code{runs/wave13d_uncond_ji8_65to128.json}. Reproduction uses Python with PySAT and its \code{cadical195} backend, from the repository root. These are exact UNSAT solver runs; the cited scripts and result records do not supply separately checked proof traces. The enumerated ranges, the coatom argument, and the \(46\)-member theorem exhaust \(j\le8\). This proves Theorem~\ref{th:sat}.
+
+
+\section{Structural reductions at empty-set-free height six}\label{sec:h6}
+
+Work in a minimal counterexample with \(H(\F)\le6\). Its height is exactly six by Theorem~\ref{th:h5}. For distinct critical \(x,y\), a double-avoidance chain extends strictly by \(C_x,U\), so \(H(G_{xy})\le4\). If \(C_x\) is a non-coatom, the chain extends by \(C_x,C_x\cup\{x\},U\). The height-two argument in Section~\ref{sec:tools} then gives \(H(G_{xy})=3\). A three-chain followed by these three terms shows that \(C_x\cup\{x\}\) is a coatom. For any omitted \(u\), it is contained in \(C_u\subsetneq U\), so it equals \(C_u\). Lemma~\ref{lem:proj} implies \(C_u\cup\{u\}=U\). Thus \(u\) is unique, is noncritical, and
+\begin{equation}
+ C_x=U\setminus\{x,u\},\qquad C_u=U\setminus\{u\}.
+ \label{eq:noncoatom}
+\end{equation}
+
+Use the notation of Section~\ref{sec:h5} for a private triple. In addition let \(b_i=|\F_i|\), \(c_{ij}=|\F_{ij}|\), \(\gamma_i=c_{jk}\) where \(\{i,j,k\}=[3]\), \(q=m-r\), and \(D=d-a\). Double-avoidance parity gives
+\begin{equation}
+ a+b_i=c_{jk}+d\ge m+2,\qquad b_i=D+\gamma_i,\qquad d\ge m+1.
+ \label{eq:parity6}
+\end{equation}
+Each \(C_{x_i}\) has the corresponding double support and contains \(Y\). A fiber \(G_i\) is called high if it has height four and low otherwise. For \(\{i,j,k\}=[3]\), any \(A\in\F_j\cup\F_{ij}\) satisfies
+\begin{equation}
+ M_i\cup A=C_{x_k}
+ \label{eq:sat6}
+\end{equation}
+if \(G_i\) is high or if \(H(G_i)=3\) and \(C_{x_k}\) is a non-coatom. In fact, the union strictly enlarges \(M_i\) by adding \(x_j\) and lies below \(C_{x_k}\). A strict gap to \(C_{x_k}\) would give seven members by appending \(U\) to a four-chain and these two steps, or by appending \(C_{x_k}\cup\{x_k\},U\) in the non-coatom case. A high \(G_i\) also forces \(C_{x_j},C_{x_k}\) to be coatoms by \eqref{eq:noncoatom} and the preceding height restriction. For \(r>0\), the argument leading to \eqref{eq:low5}, now using its full strength, gives
+\begin{equation}
+ s(z)+e(z)\ge s(v)+e(v)\ge D+m+3,\qquad f_3(v)\ge m
+ \label{eq:low6}
+\end{equation}
+for \(z\in Y\), where \(v\) minimizes \(s+e\) on \(Y\) with ties broken by greatest \(f\).
+
+\subsection{The boundary \texorpdfstring{\(r=0\)}{r=0} and the all-low case}
+
+Suppose \(r=0\). Then \(a=0\), and \eqref{eq:parity6} gives \(b_i\ge m+2\). Thus any low \(G_i=\F_i\) has height exactly three, since a height-two fiber has at most \(m+1\) members. Write \(S_i=M_i\setminus\{x_i\}\). If all three fibers are low, \(\{M_j\cup A:A\in\F_i\}\) has height at most two for \(i\ne j\), by prepending a three-chain ending at \(M_j\) and appending \(U\). It has at least two members: if it were a singleton, every variable coordinate of \(\F_i\) would lie in \(S_i\cap S_j\), disjoint from \(S_k\), so the analogous projection using \(M_k\) would be injective and have at most \(m+1\) members, contrary to \(b_i\ge m+2\). We can now build a five-chain ending at \(M_i\cup M_j\), using the three-chain ending at \(M_j\) followed by a proper projected member and its top. Union with any \(A\in\F_k\) strictly increases the top and must yield \(U\). Thus the coordinates private to \(S_k\) are fixed in \(\F_k\).
+
+Let \(n_{ij}\) count the traces of \(\F_i\) on \(S_i\cap S_j\). The remaining variable coordinates of each fiber lie in its two pairwise intersections, so \(b_k\le n_{ki}n_{kj}\). Independent choices of the traces from \(\F_i,\F_j\) on \(S_i\cap S_k,S_j\cap S_k\), respectively, survive their union and give \(c_{ij}\ge n_{ik}n_{jk}\). By \(b_k=c_{ij}+d\) and \(d>0\), multiplication of the three inequalities \(n_{ki}n_{kj}>n_{ik}n_{jk}\) gives a strict inequality between identical products.
+
+If exactly one \(G_i\) is high, \eqref{eq:sat6} fixes \(R\setminus M_i\) in both other singleton fibers, and \(S_j\cap S_k=R\setminus M_i\). The equality uses \(r=0\) for one inclusion and saturation for the other. Start with a three-chain ending at \(M_j\). The unions of \(M_j\) with the three members of a chain in \(\F_k\) strictly extend it, because the variation of \(\F_k\) lies outside \(M_j\). Appending \(U\) gives seven members. If at least two fibers \(G_i,G_j\) are high, then \(S_k\subseteq (R\setminus M_i)\cup(R\setminus M_j)\). This region is fixed in \(\F_k\) by saturation, so \(b_k=1\), again impossible.
+
+Now suppose \(r>0\) and all three fibers are low. Use the actual complements \(\D_i\) of Lemma~\ref{lem:reps}, and let \(V_i=Y\cup\bigcup\D_i\). Each external coordinate belongs to at most two \(V_i\), thus \(\mu=\sum_i|V_i\setminus Y|\le2q\). For \(z\in Y\) let \(T_i(z)\) be the minimal nonempty member of \(\D_i\) containing \(z\), if one exists, and \(\emp\) otherwise. Such a member is unique, and equals \(L_i(z)\) when \(s_i(z)\ge2\). The disjoint difference argument, including \(s_i(z)\le1\), gives
+\[
+ |T_i(z)|+s_i(z)\le |V_i|+1 .
+\]
+With \(v\) from \eqref{eq:low6}, if \(a\le1\) then
+\[
+ \sum_i|T_i(v)|\le 3r+\mu-d-m+a+e(v)\le r+1 .
+\]
+For \(r\ge2\), some \(u\in Y\) belongs to at most one \(T_i(v)\). For any pair with a shared representative, \(v\in L_i(u)\) implies \(u\in T_i(v)\) by minimality and intersection closure, so Lemma~\ref{lem:reps} applies. Counting representative multiplicities on \(R\setminus\{u\}\) with \(\binom{k}{2}\ge k-1\) yields \(f_2(v)\ge s(u)-m+1\). By \eqref{eq:freq}, \eqref{eq:low6}, and \(e(u)\le1\),
+\[
+ f(v)-t\ge d-a+1-e(u)>0.
+\]
+If \(r=1\), then \eqref{eq:low6} gives \(s(v)\ge 2q+4\), whereas \(s_i(v)\le |V_i|\) gives \(s(v)\le 2q+3\).
+
+For \(a\ge2\), the empty-support fiber has height at most two, since a three-chain extends by union with \(B_i\) inside \(G_i\). Thus \(a\le r+1\), and \(M_0\cup A=M_i\) for each \(A\in\F_i\) by the same four-chain argument as in Section~\ref{sec:h5}. If \(z\in Y\setminus M_0\), then \(s(z)=0,e(z)=a\), contrary to \(2a\ge d+m+3\ge2r+4\). Hence \(M_0=Y\) and \(\D_i\subseteq 2^Y\). The partition, choice of \(u,v\), and representative bound \(f_2(v)\ge s(u)-r+1\) from the height-five proof use exactly these conditions. In the omission-block case the same bound \(f_3(v)\ge r\) gives a contradiction if \(d>a\). In the remainder case the inclusion \(v\in C_u\) follows by the same equality-of-omissions argument, since \eqref{eq:low6} implies \(s(u)\ge r+3\). The bound \(f_3(v)\ge r-|Q|+1\) then gives a contradiction. Finally \(d=a\) again forces \(m=r\) and the full-support fiber to consist of \(U\) and all \(U\setminus\{w\}\), \(w\in Y\). The same extra representative or bonus-pair count gives \(f(v)>t\).
+
+Two or three non-coatom critical coordinates force every \(G_i\) of their triple to be low. This eliminates the case of two non-coatoms (M1) as well as the case of three. In particular, all non-coatom critical coordinates can be covered by at most two join-irreducibles: a minimum cover of that subset of size at least three would give a private triple of non-coatoms. A triple with exactly one non-coatom has precisely one high fiber, indexed by that coordinate. This is the case M2.
+
+\subsection{Critical cover sizes six and five}\label{sec:cover6}
+
+Let \(\ell=\rho_c\) and take private coordinates from the entire minimum cover \(B_1,\dots,B_\ell\). For nonempty \(I\subseteq[\ell]\) let \(B_I=\bigcup_{i\in I}B_i\) and write \(N_k\) for the number of members of support size \(k\). The weight of a support \(I\) is \(2|I|-\ell\). The sum of all weights over \(\F\) is zero by criticality. The base members \(B_I\) for \(I\ne\emp\) alone have weight sum \(\ell\).
+
+For \(\ell\in\{5,6\}\), suppose each pair \(I\) lies in a prescribed \(J\) of size \(\ell-2\) whose allowed-support family has height at most \(|J|\). Adding the generators in \(J\) realizes height \(|J|\). Any empty-support member or additional singleton-support member would add a term to such a chain. For the singleton assertion, if an additional member differs from \(B_i\), at least one is properly contained in their union, after which we can add the other generators. Likewise every pair-support member \(A\) lies below \(B_I\), since a union exceeding \(B_I\) would add a step. If \(A\subsetneq B_I\), all points of \(B_I\setminus A\) lie in both generators of \(I\). Otherwise adjoining \(A\) to the generator missing such a point gives an intermediate member below \(B_I\). Distinct proper pair members cannot be comparable, since that too would add a step. A proper pair member contains neither singleton generator, so it is minimal in \(\F\), hence join-irreducible.
+
+Replacing the two generators of \(I\) by this \(A\) loses some \(w_A\in K\), present among the original generators exactly at indices in \(I\). The image \(A\cup B_{J\setminus I}\) still omits \(w_A\), so differs from \(B_J\). Distinct sources of the same support give distinct images since their union before extension is \(B_I\). For two different pair supports mapping to the same \(J\), the extension of the second includes a generator from the first pair, which restores the first missing witness. The injection matches each extra negative pair weight to its opposite at size \(\ell-2\). All other extra weights are nonnegative, so the total weight is at least \(\ell>0\).
+
+When \(\ell=6\) all choices of \(J\) satisfy the height assumption, by the double-avoidance height bound. When \(\ell=5\), if no private triple has all three of its opposing double-avoidance fibers high, choose a low pair from the complement of each \(I\) and let \(J\) avoid it. The same argument applies. Thus for \(\ell=5\) one can choose an all-high coatom triple. Its two unused generators and their union give an empty-support fiber of height at least two.
+
+For a pair \(I\) of the five private coordinates whose allowed-support family has height two, the preceding chain argument applies within \(I\) itself: the empty support is absent, the singleton supports are unique, and proper pair members are minimal and omit a critical witness present in both generators and nowhere else in the cover. Each such member has three nonbase images \(A\cup B_j\), \(j\notin I\). The same witness test distinguishes all these images with the same target support, including images from different source pairs. Put \(N_k^+=N_k-\binom5k\) for \(k\ge1\), \(n_0=N_0\), and let \(\eta_2\) count the extra pair members from height-two sources. We obtain
+\begin{equation}
+ N_3^++3N_4^++5N_5^+=5n_0+3N_1^++N_2^+-5,\qquad
+ N_3^+\ge3\eta_2.
+ \label{eq:five}
+\end{equation}
+If all ten triple-avoidance fibers have height two, \(n_0=N_1^+=0\) and \(\eta_2=N_2^+\), giving \(3N_2^+\le N_2^+-5\), impossible. Their heights are at most three since each chain extends by the other three generators.
+
+Suppose instead that every join-irreducible has at most one private coordinate. For any nonempty \(I\), a member \(A\in\F_I\) is the union of \(|I|\) singleton-support members below \(A\), obtained by grouping its join-irreducible decomposition and absorbing zero-support terms in one group. This builds an \(|I|\)-chain ending at \(A\). If \(\F_I\) had a three-chain, prepend this chain at its bottom and append the remaining generators at its top, giving seven terms. Thus each such fiber has height at most two, and its proper members have disjoint omissions from its top.
+
+Let \(b_I=|\F_I|-1\) for \(I\ne\emp\). For \(I\subseteq J\), choose a point \(w_A\) omitted by each proper member \(A\) of \(\F_I\) but present in its top. It is outside the private coordinates. The set \(C_{w_A}\) contains all five private coordinates, and its join-irreducible decomposition supplies singleton-support members avoiding \(w_A\) at every \(j\in J\setminus I\). Their union with \(A\) lies properly below the top of \(\F_J\), since it still misses \(w_A\). Distinct proper sources give distinct images because every other source contains \(w_A\). Hence \(b_I\le b_J\). Averaging over adjacent layers of the Boolean lattice shows that \(N_k^+/\binom5k\) is nondecreasing in \(k\): every \(k\)-subset has \(5-k\) extensions and every \((k+1)\)-subset has \(k+1\) predecessors. Therefore \(N_4^+\ge N_1^+\) and \(N_3^+\ge N_2^+\). Also \(n_0\le1\) by appending five generators to a two-chain, and \(N_5^+\ge n_0\), since a coordinate in the nonempty zero-support member supplies a \(C_w\) distinct from \(U\) in the full-support fiber. These inequalities contradict \eqref{eq:five}. If \(|K|=5\), a join-irreducible with support \(I\), \(|I|\ge2\), together with the \(5-|I|\) other generators would shorten the cover. This proves the required exclusion for \(|K|=5\).
+
+In the remaining case, \(N_5^+\ge |U|-5\) from \(U\) and the avoiding sets of all nonprivate coordinates. In addition \(C_w\) is a coatom for noncritical \(w\): its join-irreducible decomposition covers \(K\) and can be made irredundant, giving at least five strict chain terms before appending \(U\). Hence \eqref{eq:five} imposes
+\[
+ 5n_0+3N_1^++(N_2^+-\eta_2)
+ \ge5+2\eta_2+3N_4^++5(|U|-5).
+\]
+The unbounded contributions from height-three source fibers are the issue in this count.
+
+\subsection{Small double-support fibers}
+
+The following argument applies to the remaining \(r>0\) cases. If all \(\gamma_i=1\), no \(z\in Y\) can be omitted in two distinct singleton fibers: the union of the two omitting members would miss \(z\), whereas the unique member of the resulting pair fiber contains \(Y\). Then \(s(z)\le D\). If \(a=0\), \(e(z)=0\). If \(a>0\), choose \(z\in M_0=\bigcup\F_\emp\). The empty-support height is at most three by appending the three generators. Its complement family in \(M_0\) therefore has \(e(z)\le|M_0|\le m\) by the disjoint difference argument. Either contradicts \eqref{eq:low6}.
+
+Suppose \(\gamma_i\le2\) for all \(i\), some fiber is high, and the singleton fibers have fixed external traces. This last property holds for \(q=0\), and also for all-high triples by \eqref{eq:sat6}: a coordinate missing from any \(M_i\) is in every member of both other singleton fibers. Let \(V_i=\{z\in Y:s_i(z)>0\}\) for this paragraph, and let \(B_{ij}=V_i\cap V_j\). If \(z\in B_{ij}\), the union of witnessing singleton members is the unique proper double-support member of \(\F_{ij}\), since its top contains \(z\). Its omission in \(Y\) is exactly \(B_{ij}\), as it is itself such a union and every point of \(B_{ij}\) can be witnessed. Consequently any singleton complement from side \(i\) meeting \(B_{ij}\) must contain the whole block, by taking a union with a matching witness on side \(j\).
+
+If \(H(\F_\emp)\le2\), then \(a\le r+1\). A point \(z\) in at most one \(V_i\) has \(s(z)\le D+1\), which contradicts \eqref{eq:low6} even with \(e(z)\le r+1\). Every singleton complement is therefore the union of a subcollection of its two relevant blocks, so there are at most two possibilities containing a fixed \(z\) in each fiber, and \(s(z)\le6\). If \(a=0,1\), a high fiber requires \(m\ge3\), and \(D\ge m+1-a\), \(e(z)\le a\), contradict \eqref{eq:low6}. If \(a\ge2\), then a proper empty-support member has size at least three, so \(m\ge4\). Take \(z\in M_0\), where \(e(z)\le1\). If \(D\ge1\) the lower bound is at least eight. If \(D=0\) then \(b_i\le2\) and \(s(z)\le3\). These exhaust \(D\ge0\) in this case.
+
+If \(H(\F_\emp)=3\), then \(M_0\cup A=M_i\) for all singleton \(A\in\F_i\), by the prohibition of a five-chain in \(G_i\). All singleton complements lie in \(M_0\). Every \(z\in M_0\) has \(e(z)\le m\), so \eqref{eq:low6} again puts each such \(z\) in at least two \(V_i\). It follows that the three pairwise blocks cover \(M_0\) and \(s(z)\le6\). An empty-support complement meeting \(B_{ij}\) contains it in full: intersect that complement with a singleton complement containing the given point, which corresponds to a union in the singleton fiber, and apply the block property. After merging intersecting blocks we obtain at most three disjoint blocks, with each empty-support complement a union of them. The complement family of height three in \(M_0\) is intersection-closed and contains \(\emp\). For any specified block the disjoint difference bound gives at most three omissions containing it, so \(e(z)\le3\). Here \(m\ge |M_0|\ge5\) since the smallest set in a three-chain has size at least three. If \(D\le0\), \(b_i\le2\) gives \(s(z)+e(z)\le6\). The lower bound in \eqref{eq:low6} is at least \(m+2\), since the block structure gives \(a\le 1+3+\binom32=7\) and \(d\ge m+1\), hence \(D\ge-1\). If \(D\ge2\), the lower bound is at least ten, above \(s(z)+e(z)\le9\). The only case with \(D=1\) and lower bound at most nine has \(m=5\), hence \(|M_0|=5\). Among at most three blocks partitioning five points, at most four unions have size at most two, including the empty union (at most two blocks can be singletons). Every empty-support complement has size at most two because its original member has at least three points. Thus \(a\le4\), whereas \(a=d-1\ge5\). This proves the small-double-support exclusion.
+
+
+
+\subsection{Balanced cubic growth in all-high triples}
+
+In an intersection-closed family containing \(\emp\) and of height at most \(h\), every member can be generated by at most \(h-1\) points. Here the closure of a subset of a member is the intersection of all family members containing that subset. Starting from \(\emp\), add a point of the target outside the current closure until the target is reached. Each step strictly increases closure. For members containing a specified point, start at its closure, so at most \(h-2\) additional points are needed. Consequently when all \(G_i\) are high, the complement families in \(Y\) give \(s_i(z)\le1+(r-1)+\binom{r-1}{2}\). The empty-support family has height at most three by adjoining the three generators. Taking complements in its top gives \(a\le1+r+\binom r2\). Thus \eqref{eq:low6} implies \(d=O(r^2)\).
+
+Suppose in a sequence of all-high triples the three single-support sizes satisfy \(b_i=\beta r^3+o(r^3)\) for the same \(\beta>0\) as \(r\) increases. For \(w\in E_i=R\setminus M_i\), saturation makes \(w\) present in both other singleton fibers and in both double-support fibers containing \(x_i\). It is absent from \(G_i\). Subtracting \(f(x_i)=t\), one obtains, with \(f_{jk}=f_{\F_{jk}}\),
+\begin{equation}
+ f(w)-t=b_j+b_k-b_i-d+f_{jk}(w)+f_3(w).
+ \label{eq:outside}
+\end{equation}
+For sufficiently large \(r\), \(b_j+b_k>b_i+d\), giving a contradiction if there is an external point. With \(R=Y\), any double-support fiber \(\F_{jk}\) projects by deleting its two fixed coordinates to an empty-set-free family of height at most five. Its height bound follows by appending \(U\), and lack of a two-element member guarantees nonempty projections. Since \(c_{jk}=b_i+a-d=\beta r^3+o(r^3)\), the strict majority in that fiber given by Theorem~\ref{th:h5} outweighs the quadratic bound on \(s(w)+e(w)\) in \eqref{eq:freq}. This excludes balanced cubic growth.
+
+For an explicit case, suppose \(Y\) is partitioned into three blocks \(A_i\) of size \(k\), and \(\D_i\) consists of all subsets of \(A_i\) of size at most three. Then \(r=3k\), \(b_i=B=1+k+\binom{k}{2}+\binom{k}{3}\), \(s(z)=S_0=1+(k-1)+\binom{k-1}{2}\), and \(a\le \alpha=1+r+\binom r2\). For every \(z\in Y\), avoiding sets \(C_w\) for \(w\in Y\setminus\{z\}\) contain \(z\) by the singleton complements \(\{w\}\), so \(f_3(z)\ge r\). Also \(e(z)\le r\). If the empty-support height is at most two, each point of its top is omitted at most once, whereas if a point lies outside its top the fiber has size at most \(r\). If its height is three, its top must be \(Y\): its union with every singleton-support member equals \(M_i\) by chain saturation, and every \(z\in Y\) is omitted somewhere in a singleton fiber. The preceding closure count for a specified point then gives \(e(z)\le r\).
+
+Equation~\eqref{eq:freq} gives \(d\le a+S_0-3\). The two inequalities \(B\ge\alpha+2S_0-r-1\) and \(S_0-r+2>0\) hold for \(k\ge33\). For the first, multiplication of the difference by six gives \(k^3-33k^2+20k-6>0\); the second follows by substitution. Therefore \(B>d\), so \eqref{eq:outside} excludes any external point. When \(q=0\), at a strict-majority witness \(w\) in a double-support fiber,
+\[
+ f(w)-t>\frac{B+d-a}{2}-S_0-e(w)+f_3(w)
+       \ge\frac{B+r+1-\alpha}{2}-S_0\ge0.
+\]
+This excludes the specified block pattern for all \(k\ge33\).
+
+\subsection{One non-coatom: pair lower endpoints and omission blocks}\label{sec:m2}
+
+In M2 label \(x_1\) as the non-coatom coordinate. Write \(u\) for the extra omission in \eqref{eq:noncoatom}. Then \(x_1\) is present in every set containing \(u\) and in \(C_u\), which omits \(u\). Hence \(f(u)<t\) and every \(A\in P_u\) contains \(x_1\), with \(p_u\le t-f(u)\). Also \(u\in M_1\) by \eqref{eq:sat6} applied to \(M_1\cup B_2=C_{x_3}\), as \(B_2\) omits \(x_1\) and hence \(u\). Both \(M_2,M_3\) omit \(u\). Lemma~\ref{lem:proj} gives, for \(\delta=t-f(z_u)\),
+\begin{equation}
+ 3+2\delta\le p_u\le \min(f(u),t-f(u)),\qquad
+ p_u-2q_u(z_u)\ge1+2\delta .
+ \label{eq:bias}
+\end{equation}
+Here \(z_u\ne x_1\) because all lower endpoints contain \(x_1\).
+
+The low fibers have fixed external traces by saturation both from \(G_1\) and toward \(C_{x_1}\), so \(s_2(v),s_3(v)\le r\). To see the trace assertion for \(\F_2\), points omitted by \(M_2\) are always absent, those omitted by \(M_1\) are fixed by \(M_1\cup A=C_{x_3}\), and all remaining external points are fixed by \(M_3\cup A=C_{x_1}\). The proof for \(\F_3\) interchanges \(2,3\). By \eqref{eq:low6}, \(s_1(v)\ge2q+4-a-e(v)\). If \(a\le1\) and \(H(\F_1)\le3\), the all-low representative proof for \(a\le1\) applies here as well, because it uses only the height bounds on the singleton fibers.
+
+In M2(a), all pair lower endpoints lie in \(\F_{123}\). The members \(U,C_w\) for \(w\in R\) meet \(P_u\) exactly at \(C_u\): if \(w\ne u\) and \(C_w\) omits \(u\), then \(C_w\cup\{u\}\) still avoids \(w\) and cannot belong to \(\F\). Consequently \(d\ge m+p_u\). In particular \(d<m+p_u\) is excluded.
+
+For either M2 case, let \(i\in\{2,3\}\) and \(E_i'=U\setminus(M_i\cup\{u\})\). If \(z\in E_i'\) and \(A\in P_u\) omits \(z\), start with a three-chain ending at \(M_i\) and append
+\[
+ M_i\cup A\subsetneq M_i\cup A\cup\{u\}\subseteq C_z\subsetneq U .
+\]
+The first term adds \(x_1\) to \(M_i\). The weak inclusion must be equality, and no term may be inserted below \(U\) above \(C_z\). Thus \(C_z=U\setminus\{z\}\) and \(M_i\cup A=U\setminus\{u,z\}\). Write \(Q(z)=\{A\in P_u:z\notin A\}\). For fixed \(i\), the classes \(Q(z)\) indexed by \(E_i'\) are disjoint, since any such \(A\) contains \(E_i'\setminus\{z\}\). In particular at most one witness can lie in each \(E_i'\): \eqref{eq:bias} requires \(|Q(z_u)|>p_u/2\). An external witness must therefore be a coatom coordinate. More generally, if \(G_i\) restricted to sets avoiding \(z\) has a three-chain, substituting that chain and its top for the chain to \(M_i\) gives the same coatom conclusion. A non-coatom deletion witness must reduce each low fiber's avoiding height to at most two.
+
+In M2(b), some lower endpoint omits \(x_2\) or \(x_3\). Exchange these indices if needed and take \(A\in P_u\) omitting \(x_3\). A three-chain to \(M_2\), followed by \(M_2\cup A\) and its \(u\)-extension, forces the extension to be \(C_{x_3}\); otherwise append \(C_{x_3},U\). Hence \(D_3=U\setminus\{u,x_3\}\) belongs to \(P_u\). For every \(A'\in\F_1\cup\F_{12}\) omitting \(u\), the union \(M_2\cup A'\) equals \(D_3\), since a proper inclusion permits the additional terms \(D_3,C_u,U\) after the union. In particular, if \(z_u=x_3\), the top of the family avoiding \(u,z_u\) is \(D_3\).
+
+Put \(S=(R\setminus\{u\})\setminus M_2\) and
+\[
+ \mathcal H=\{A\in\F_1\cup\F_{12}:u\in A\},\qquad
+ L=b_1+c_{12},\qquad R_3=c_{13}+d .
+\]
+For \(A\in\mathcal H\) set \(D(A)=S\setminus A\). Then \(M_2\cup A=C_{x_3}\setminus D(A)\) since \(M_2\) contains \(x_2\) and \(A\) contains \(x_1,u\). If \(D(A)\ne\emp\), the union is a lower cover of \(C_{x_3}\), since the three-chain to \(M_2\) followed by the union, \(C_{x_3}\), and \(U\) has length six. Distinct lower covers have union \(C_{x_3}\), so their nonempty omission blocks \(B=D(A)\) are disjoint. Let \(K_B\) count the \(A\) with \(D(A)=B\), so \(\sum_B K_B\le|\mathcal H|\).
+
+For \(w\in S\), the number \(k_3(w)\) of members of \(\mathcal H\) omitting \(w\) is \(K_B\) if \(w\in B\), and zero outside the blocks. All \(u\)-avoiding members of \(\F_1\cup\F_{12}\) contain \(w\) by the \(D_3\) equality. Saturation with \(C_{x_1}\) gives \(w\) in every member of \(\F_3\cup\F_{23}\); the empty and singleton-2 supports omit \(w\). Thus
+\[
+ f(w)-t = L-k_3(w)-o(w),\qquad
+ o(w)=|\{A'\in\F_{13}\cup\F_{123}:w\notin A'\}|.
+\]
+This subtracts the exact frequency of \(x_3\). For \(w\in B\), take \(A\) with \(D(A)=B\). The chain to \(M_2\) extends by \(M_2\cup A\subsetneq C_w\), the latter containing \(x_3\). If \(C_w\) were a non-coatom, appending \(C_w\cup\{w\},U\) gives seven terms. Hence \(C_w=U\setminus\{w\}\). Every member \(A'\) containing \(x_3\) and omitting \(w\) satisfies \(M_2\cup A\subsetneq M_2\cup A\cup A'\subseteq C_w\). This forces equality on the right by the chain to \(M_2\) and the final step to \(U\). In particular \(A'\) contains \(B\setminus\{w\}\). Each member counted on the \(x_3\)-side therefore misses at most one point of \(B\), and the three members \(U,C_u,C_{x_2}\) contain all of \(B\). Using \(f(w)\le t\) gives
+\begin{equation}
+ |B|(L-K_B)\le\sum_{w\in B}o(w)\le R_3-3 .
+ \label{eq:block}
+\end{equation}
+If \(z\in B\) and \(A\in Q(z)\), it must contain \(x_3\): otherwise \(M_2\cup A=D_3\), which contains \(z\). Both endpoints counted by such \(A\) contribute to \(o(z)\), giving \(o(z)\ge2|Q(z)|\). When \(S=\emp\), there are no blocks, and a witness outside \(M_2\) can only be \(x_3\) since \(z_u\ne u,x_1\). The estimate alone leaves the witness imbalance open.
+
+\subsection{Five local constructions}\label{sec:models}
+
+\paragraph{Support-extension collisions.}
+Consider an allowed-support family on two of five private coordinates, with the other three indexed by \(X'\). Suppose this family has height three with top \(M\). For \(J\subseteq X'\) put \(T_J=M\cup B_J\), with \(B_\emp=\emp\). The chain to \(M\), followed by the \(|J|\) successive unions, shows that \(T_J\) is the top of the family avoiding \(X'\setminus J\). Otherwise an extra union followed by the \(3-|J|\) remaining generators gives seven terms. For \(A\subseteq M\) in this family,
+\[
+ T_J\setminus(A\cup B_J)=(M\setminus A)\setminus B_J .
+\]
+The trace on \(X'\) determines \(J\); for fixed \(J\) two images coincide exactly when these differences coincide. A critical omission witness for \(A\) survives exactly when it avoids \(B_J\). Two distinct proper sources whose longest chains ending there have length two have disjoint omissions in \(M\): they are incomparable and their union must equal \(M\) to avoid a four-chain. Their non-top images for fixed \(J\) are therefore distinct. Each non-top image is a lower cover of \(T_J\), since a term inserted between image and top would give seven terms using the two-term source chain and the three extension generators. A source reaches the top exactly when its whole omission is contained in \(B_J\).
+
+For the first model take \(P=\{x_1,\dots,x_5\}\), let \(e\) range over the edges of a five-cycle on \(P\), and let \(W=\{w_e:e\text{ an edge}\}\). Take the \(46\) sets
+\[
+ W\cup I\quad(\emp\ne I\subseteq P),\qquad
+ (W\setminus\{w_e\})\cup I\quad(\emp\ne I\subseteq e).
+\]
+The family is union-closed since the union of two different missing-coordinate traces restores \(W\). It is separating: coordinates of \(P\) are distinguished by singleton traces, coordinates of \(W\) by their edge omissions, and any \(x_i\) and \(w_e\) by a full-\(W\) member whose private trace excludes \(x_i\). A chain increases its \(P\)-trace at most four times and its \(W\)-trace at most once, and a singleton with one missing \(w_e\) extends by the full-\(W\) singleton and then up to \(U\) in six terms. The counts above the \(31\) full-\(W\) base sets are \((N_1^+,N_2^+,N_3^+,N_4^+,N_5^+)=(10,5,0,0,0)\). Each extra pair member has a two-chain ending there within its allowed-support family, and union with any nonempty group of full-\(W\) singleton generators sends it to a base set. In fact all nonempty extensions also collide if the generators are chosen as lower-layer singletons, one per vertex: a generator outside the edge cannot omit its \(w_e\).
+
+The minimum join-irreducible cover of the designated \(P\) has size five. Every lower-layer singleton is minimal, every lower-layer pair is the union of its two singletons, and every full-\(W\) singleton is the union of the two incident lower-layer singletons. Larger full-\(W\) sets decompose into full-\(W\) singletons. Thus the base singletons used in the first description of the collision are themselves reducible. Each \(x_i\) appears \(16+4=20\) times, below \(t=23\), and each \(w_e\) appears \(46-3=43\) times. This model isolates the failure of a height-only extension count. The designated half-frequency equalities also matter in this model.
+
+\paragraph{Four deletion-witness models.}
+Use bit values \(1,2,4,8,16\) for \(x_1,x_2,x_3,u,z\), omitting bit \(16\) in the third row below. Let \(\pow\) be the mask family of a row, and fix an integer \(k\ge3\). Introduce an auxiliary coordinate set \(W\). For each \(p\in\pow\) include \(W\cup p\), interpreting masks as subsets of the base coordinates. For each \(w\in W\), include \((W\setminus\{w\})\cup p\) for \(p\in T_w\subseteq\pow\). A specification \(\mu[T]\) means \(k\mu\) distinct coordinates with \(T_w=T\). In addition each row uses \(k-1\) coordinates with \(T_w=\pow\). Define
+\[
+ \pow_A=\{0,2,7,9,11,13,15,20,22,23,25,27,29,31\}.
+\]
+The specifications are
+\begin{enumerate}
+\item \(\pow=\pow_A\).
+  \[
+  \begin{gathered}
+  6[0,2,31],\quad 2[0,20,31],\quad 2[0,2,20,22,31],\\
+  1[0,7,9,15,25,31],\quad 2[0,9,20,25,29,31].
+  \end{gathered}
+  \]
+\item \(\pow=\pow_A\cup\{19\}\).
+  \[
+  \begin{gathered}
+  6[0,2,31],\quad 7[0,20,31],\quad 2[0,2,20,22,31],\\
+  2[0,9,25,31],\quad 2[0,7,9,15,25,31].
+  \end{gathered}
+  \]
+\item \(\pow=\{0,1,2,3,4,5,6,7,9,11,13,15\}\).
+  \[
+  2[0,2,4,6,15],\quad 1[0,1,9,15].
+  \]
+\item \(\pow\) consists of all nonzero masks in \([1,31]\) with bit \(8\) implying bit \(1\).
+  \[
+  \begin{gathered}
+  4[2,4,6,31],\quad 4[2,16,18,31],\quad 10[4,16,20,31],\\
+  1[1,16,17,25,31],\quad 5[1,2,3,9,11,31],\quad 1[1,4,5,9,13,31].
+  \end{gathered}
+  \]
+\end{enumerate}
+All listed mask families are closed under bitwise OR, and each \(T_w\) is a subfamily of the designated \(\pow\). This proves closure for each fixed \(W\)-trace and for unions across distinct traces. The \(W\)-traces either agree or increase once along a chain, from \(W\setminus\{w\}\) to \(W\). The exact height of the whole family is \(H(\pow)+1=6\): an entire copy with a missing coordinate permits repetition of a mask at the transition. For \(G_i\), restrict the masks to avoid the other two private bits and compute their height. The height is again one more than the restricted \(\pow\) height, since a complete missing-coordinate copy is present. In all four rows the restricted heights are \(3,2,2\). To reproduce these small counts on any mask family, order masks by popcount and set \(h(p)=1+\max_{q\subsetneq p}h(q)\), taking the empty maximum as zero. The full \(\pow\) incidence columns distinguish every pair of base bits, as well as each base bit from each auxiliary coordinate. Distinct auxiliary coordinates are distinguished by their respective missing traces. All sets have at least three points.
+
+Let \(f(z_u)\) denote the designated witness frequency, with \(z_u=x_3\) in row 3 and \(z_u=z\) otherwise. There are \(k\) copies of \(\pow\) and \(k\mu\) of each listed \(T\). Thus \(|\F|/k=|\pow|+\sum\mu|T|\), and for each base bit the frequency divided by \(k\) is the same sum restricted to masks containing it. For \(p_u\), count masks \(p\) with bit \(8\) absent but \(p\mathbin{\vert}8\) present in the same mask family. For \(q_u(z_u)\) require also the witness bit in \(p\). This gives \(f(x_1)=f(x_2)=f(x_3)=f(z_u)=t=|\F|/2\) and the following exact counts.
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Case & Witness or block & \(t/k\) & \(f(u)/k\) & \(p_u/k\) & \(q_u(z_u)/k\) & \((p_u-2q_u(z_u))/k\)\\
+\midrule
+M2(a) & \(z_u\notin M_2\) & 33 & 30 & 3 & 1 & 1\\
+M2(b) & \(S=\{z\}\) & 42 & 37 & 5 & 2 & 1\\
+M2(b) & \(S=\emp,\ z_u=x_3\) & 13 & 8 & 5 & 2 & 1\\
+M2(b) & \(S=\emp,\ z_u=z\) & 68 & 46 & 21 & 5 & 11\\
+\bottomrule
+\end{tabular}
+\caption{Exact local model counts. The imbalance in the last column is positive and grows linearly with \(k\).}
+\label{tab:models}
+\end{table}
+
+For example, in row 1 the full mask family gives the two lower masks \(7,23\), the second containing \(z\), and the type \([0,7,9,15,25,31]\) supplies a further lower mask \(7\). In this row all lower endpoints have full support. The full-support masks of \(\pow_A\) are \(7,15,23,31\), and the listed types contribute \(15\) more per unit \(k\). Thus \(d=19k\). Since \(\sum\mu=13\), there are \(14k-1\) auxiliary coordinates and \(m=14k+1\) coordinates outside \(X\), giving \(d-m-p_u=2k-1\). In rows 2--4 the masks omitting just \(u,x_3\) and their \(u\)-extensions occur in \(\pow\), giving \(D_3\in P_u\). The restricted top \(M_2\) is obtained by OR of its allowed masks together with \(W\); this gives the displayed \(S\) in each of these rows.
+
+For every auxiliary coordinate \(w\), precisely \(|T_w|\) sets omit it, so \(f(w)=2t-|T_w|>t\). The largest possible \(|T_w|\) in each row is \(|\pow|\), respectively \(14,15,12,23\), all strictly below \(t\) even at \(k=3\). Thus these four models witness positive deletion bias with unbounded multiplicity even with exact marginal equalities at the designated critical and witness coordinates. An exclusion based on the preserved conditions must use additional hypotheses, such as the global bounds \(f(w)\le t\) on the auxiliary coordinates. The five model computations can be reproduced by running \code{python solvers/wave22a_verify_sol15.py} from the repository root. The five-cycle and the four mask models serve different purposes: the first verifies collision under extension, and the others directly verify failure of the auxiliary frequency bounds when the displayed marginal equalities are enforced. This completes the reductions and constructions of Theorem~\ref{th:h6}.
+
+\section{Concluding remarks and open frontier}\label{sec:frontier}
+
+The remaining height-six cases include critical five-covers with a height-three triple-avoidance fiber and multi-support irreducibles, the surviving M2 regimes, and all-coatom triples outside the small double-support ranges. For example, in the all-high case with \(q=0\), each double-support fiber has height at most five because a chain extends by \(U\). Deleting its fixed two private bits gives an order-preserving bijection with an empty-set-free union-closed family, since a minimal counterexample has no two-element member. Theorem~\ref{th:h5} therefore gives a strict-majority witness in that projected fiber. At the point \(v\) of \eqref{eq:low6}, a sufficient target is
+\[
+ f_2(v)\ \ge\ s(v)+e(v)-D-m+1.
+\]
+The witness in an individual double-support fiber need not be this \(v\). The omitted coordinates and the pair multiplicities give additional constraints in M2 and the five-cover case, where the local models exhibit the need for global frequency information.
+
+For the entropy comparison, write \(h_2(x)=-x\log_2 x-(1-x)\log_2(1-x)\) with endpoint values zero. The published one-bit comparison of an independent pair and a conditionally independent pair has a quantitative ceiling \cite{costa,jiang}. The boundary test with one zero-probability parameter equal to \(1\) forces the scaled independent-pair contribution to be at least \(1/2\). The diagonal test at zero-probability \(q\) bounds the coupled contribution by one bit. These tests yield the ceiling
+\[
+ C_*=\frac12-\max_{0<q<1}
+          \left(qh_2(q)-\frac12h_2(q^2)\right)
+   =0.3828852599667978\ldots .
+\]
+The derivative of the maximand is \(-((1-q)\ln(1-q)+q\ln(1+q))/\ln 2\). The expression in parentheses is strictly convex, is zero at \(0\) with negative derivative there, and is positive at \(1\), so the maximizing interior root is unique, at \(q=0.6909077387254078\ldots\).
+
+The independent \(k\)-copy comparison already has a stricter diagonal restriction: on equal independent Bernoulli parameters \(p\) the output entropy is \(h_2((1-p)^k)\), so its crossover with \(h_2(p)\) for \(p\le1/2\) occurs at \((1-p)^k=p\). This cutoff decreases from \(0.381966011\ldots\) at \(k=2\) to \(0.317672196\ldots\) at \(k=3\). On the coupled diagonal the output is still only one bit. The \(C_3\) tests use mixtures of product laws with a shared latent variable, and the size-tilt tests use reweighting proportional to \(2^{\beta|A|}\). These tests found no improvement of the one-bit benchmark. Under the tilt the entropy rate changes by \(\psi(\beta)-\beta\psi'(\beta)\le0\), where \(\psi(\beta)=n^{-1}\log_2\mathbb E[2^{\beta|A|}]\); the inequality follows from convexity and \(\psi(0)=0\). This describes the entropy cost of the tested reweighting. The plateau is a scope-limited comparison and numerical observation for the extensions, and the analytic ceiling above is for the published one-bit inequality.
+
+\begin{thebibliography}{99}
+\bibitem{roberts}
+I. Roberts and J. Simpson.
+\newblock A note on the union-closed sets conjecture.
+\newblock \emph{Australasian Journal of Combinatorics}, 47 (2010), 265--267.
+\newblock \url{https://ajc.maths.uq.edu.au/pdf/47/ajc_v47_p265.pdf}.
+
+\bibitem{tian}
+C. Tian.
+\newblock Frankl's Conjecture at Height Four and the Structure of Height-Five Counterexamples.
+\newblock \href{https://arxiv.org/abs/2608.25147}{arXiv:2608.25147}, 2026.
+
+\bibitem{gilmer}
+J. Gilmer.
+\newblock A constant lower bound for the union-closed sets conjecture.
+\newblock \href{https://arxiv.org/abs/2211.09055}{arXiv:2211.09055}, 2022.
+
+\bibitem{costa}
+S. Costa and A. Sadhu.
+\newblock Beyond Liu's \(0.382709\) threshold for the union-closed sets conjecture.
+\newblock \href{https://arxiv.org/abs/2610.02295}{arXiv:2610.02295}, 2026.
+
+\bibitem{jiang}
+Y. Jiang.
+\newblock Entropy bounds and global couplings for union-closed families.
+\newblock \href{https://arxiv.org/abs/2609.08291}{arXiv:2609.08291}, 2026.
+\end{thebibliography}
+\end{document}
+
+
+

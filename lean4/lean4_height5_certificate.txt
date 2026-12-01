@@ -1,0 +1,25 @@
+Operation Frankl — Lean 4 Mechanical Certification Record
+=========================================================
+Timestamp : 2026-11-30T15:58:17+08:00
+Verifier  : Lean 4 v4.16.0 (pure Core Init, ZERO Mathlib, ZERO external packages)
+File      : lean4/FranklHeight5.lean (3,679 lines, 186,928 bytes)
+SHA-256   : a7d27f774a6ed4fd74566457703fc1c251c5e704c7eb789d851ab77ea6a30902
+
+Kernel Output:
+  'FranklH5.frankl_height5' depends on axioms: [propext, Classical.choice, Quot.sound]
+  'FranklH5.frankl_height6_with_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+  LEAN4_FULL_H5_EXIT_ZERO_CERTIFIED
+  Exit code: 0 (wall time: 21.143s)
+
+Static Audit (non-comment code):
+  sorry: 0 | admit: 0 | axiom: 0 | unsafe: 0 | implemented_by: 0 | extern: 0 | opaque: 0 | partial: 0
+
+Top-Level Certified Theorems:
+  1. FranklH5.frankl_height5:
+       Every finite nonempty union-closed family F of nonempty sets over Fin n
+       with no 6-element strict inclusion chain (empty-set-free height <= 5)
+       contains an element u belonging to strictly more than |F|/2 sets.
+  2. FranklH5.frankl_height6_with_empty:
+       Every finite union-closed family F over Fin n containing emptyset and
+       at least one nonempty set, with no 7-element strict inclusion chain
+       (standard height <= 6), contains an element u belonging to at least |F|/2 sets.

@@ -1,0 +1,258 @@
+[
+  {
+    "m": 7,
+    "size": 33,
+    "need_down": 17,
+    "status": "UNSAT",
+    "elapsed_s": 2.07,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 34,
+    "need_down": 18,
+    "status": "UNSAT",
+    "elapsed_s": 1.99,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 35,
+    "need_down": 18,
+    "status": "UNSAT",
+    "elapsed_s": 2.27,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 36,
+    "need_down": 19,
+    "status": "UNSAT",
+    "elapsed_s": 2.23,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 37,
+    "need_down": 19,
+    "status": "UNSAT",
+    "elapsed_s": 2.18,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 38,
+    "need_down": 20,
+    "status": "UNSAT",
+    "elapsed_s": 2.33,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 39,
+    "need_down": 20,
+    "status": "UNSAT",
+    "elapsed_s": 2.5,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 40,
+    "need_down": 21,
+    "status": "UNSAT",
+    "elapsed_s": 2.7,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 41,
+    "need_down": 21,
+    "status": "UNSAT",
+    "elapsed_s": 2.54,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 42,
+    "need_down": 22,
+    "status": "UNSAT",
+    "elapsed_s": 2.67,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 43,
+    "need_down": 22,
+    "status": "UNSAT",
+    "elapsed_s": 2.68,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 44,
+    "need_down": 23,
+    "status": "UNSAT",
+    "elapsed_s": 2.7,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 45,
+    "need_down": 23,
+    "status": "UNSAT",
+    "elapsed_s": 2.9,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 46,
+    "need_down": 24,
+    "status": "UNSAT",
+    "elapsed_s": 2.57,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 47,
+    "need_down": 24,
+    "status": "UNSAT",
+    "elapsed_s": 2.79,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 48,
+    "need_down": 25,
+    "status": "UNSAT",
+    "elapsed_s": 2.28,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 49,
+    "need_down": 25,
+    "status": "UNSAT",
+    "elapsed_s": 2.38,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 50,
+    "need_down": 26,
+    "status": "UNSAT",
+    "elapsed_s": 1.86,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 51,
+    "need_down": 26,
+    "status": "UNSAT",
+    "elapsed_s": 2.02,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 52,
+    "need_down": 27,
+    "status": "UNSAT",
+    "elapsed_s": 1.77,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 53,
+    "need_down": 27,
+    "status": "UNSAT",
+    "elapsed_s": 1.61,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 54,
+    "need_down": 28,
+    "status": "UNSAT",
+    "elapsed_s": 1.3,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 55,
+    "need_down": 28,
+    "status": "UNSAT",
+    "elapsed_s": 1.33,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 56,
+    "need_down": 29,
+    "status": "UNSAT",
+    "elapsed_s": 1.03,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 57,
+    "need_down": 29,
+    "status": "UNSAT",
+    "elapsed_s": 0.99,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 58,
+    "need_down": 30,
+    "status": "UNSAT",
+    "elapsed_s": 0.32,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 59,
+    "need_down": 30,
+    "status": "UNSAT",
+    "elapsed_s": 0.87,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 60,
+    "need_down": 31,
+    "status": "UNSAT",
+    "elapsed_s": 0.17,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 61,
+    "need_down": 31,
+    "status": "UNSAT",
+    "elapsed_s": 0.18,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 62,
+    "need_down": 32,
+    "status": "UNSAT",
+    "elapsed_s": 0.09,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 63,
+    "need_down": 32,
+    "status": "UNSAT",
+    "elapsed_s": 0.1,
+    "mi_cands": 28
+  },
+  {
+    "m": 7,
+    "size": 64,
+    "need_down": 33,
+    "status": "UNSAT",
+    "elapsed_s": 0.07,
+    "mi_cands": 7
+  }
+]
