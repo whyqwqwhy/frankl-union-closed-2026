@@ -9,6 +9,8 @@ authors:
     email: hanyu-wang.wang@connect.polyu.hk
     orcid: "https://orcid.org/0009-0004-1815-0098"
 date-released: "2026-12-01"
+version: "v1.0.0"
+doi: "10.5281/zenodo.24706534"
 repository-code: "https://github.com/whyqwqwhy/frankl-union-closed-2026"
 license: MIT
 keywords:

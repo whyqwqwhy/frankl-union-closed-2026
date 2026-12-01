@@ -1,5 +1,6 @@
 # Operation Frankl 2026
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24706534.svg)](https://doi.org/10.5281/zenodo.24706534)
 [![Lean 4 v4.16.0, 0 sorry](https://img.shields.io/badge/Lean%204%20v4.16.0-0%20sorry-3756a4)](lean4/README.md)
 [![2 Papers](https://img.shields.io/badge/papers-2-3756a4)](THEOREM_INDEX.md)
 [![Exact SAT and Rational Certificates](https://img.shields.io/badge/certificates-exact%20SAT%20%26%20rational-16794a)](certificates/README.md)
@@ -55,14 +56,16 @@ The [Lean instructions](lean4/README.md) give the SHA-256 and expected axiom rep
 
 ## Citation
 
-GitHub citation metadata is available in [CITATION.cff](CITATION.cff).
+GitHub citation metadata is available in [CITATION.cff](CITATION.cff). Archived on Zenodo under Concept DOI [10.5281/zenodo.24706534](https://doi.org/10.5281/zenodo.24706534) (`v1.0.0` Version DOI: [10.5281/zenodo.24706536](https://doi.org/10.5281/zenodo.24706536)).
 
 ```bibtex
-@misc{wang2026operationfrankl,
-  author = {Wang, Hanyu},
-  title = {Operation Frankl 2026},
-  year = {2026},
-  howpublished = {GitHub repository},
-  url = {https://github.com/whyqwqwhy/frankl-union-closed-2026}
+@software{wang2026operationfrankl,
+  author    = {Wang, Hanyu},
+  title     = {Operation Frankl 2026},
+  year      = {2026},
+  publisher = {Zenodo},
+  version   = {v1.0.0},
+  doi       = {10.5281/zenodo.24706534},
+  url       = {https://doi.org/10.5281/zenodo.24706534}
 }
 ```
